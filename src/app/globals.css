@@ -32,14 +32,72 @@ body {
   background: #000000;
 }
 
-/* Subtle editorial paper grain overlay */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.025;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.7) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
+/* GPU-accelerated Eye Preloader: blink open -> scan around -> lock front -> open site */
+@keyframes eyeLidSequence {
+  0% {
+    transform: scaleY(0.05);
+    border-radius: 9999px;
+  }
+  10% {
+    transform: scaleY(1);
+    border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  }
+  58% {
+    transform: scaleY(1);
+    border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  }
+  63% {
+    transform: scaleY(0.06);
+    border-radius: 9999px;
+  }
+  69% {
+    transform: scaleY(1);
+    border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  }
+  100% {
+    transform: scaleY(1);
+    border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  }
+}
+
+@keyframes eyeLookAround {
+  0%, 10% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  20%, 26% {
+    transform: translate3d(calc(-50% - 26px), calc(-50% - 2px), 0) scale(0.98);
+  }
+  35%, 41% {
+    transform: translate3d(calc(-50% + 26px), calc(-50% - 10px), 0) scale(0.98);
+  }
+  50%, 56% {
+    transform: translate3d(calc(-50% - 22px), calc(-50% + 9px), 0) scale(0.98);
+  }
+  63% {
+    transform: translate3d(calc(-50% + 24px), calc(-50% + 2px), 0) scale(1);
+  }
+  74%, 86% {
+    transform: translate3d(-50%, -50%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1.16);
+  }
+}
+
+.eye-shell {
+  border-radius: 52% 48% 50% 50% / 58% 58% 42% 42%;
+  box-shadow: 0 0 36px rgba(255, 255, 255, 0.08);
+  animation: eyeLidSequence 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.eye-pupil {
+  transform: translate3d(-50%, -50%, 0);
+  animation: eyeLookAround 3.5s cubic-bezier(0.32, 0.05, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye-shell,
+  .eye-pupil {
+    animation-duration: 0.4s;
+  }
 }

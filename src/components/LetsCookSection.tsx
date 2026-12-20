@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 
@@ -15,90 +15,105 @@ interface LetsCookSectionProps {
 
 export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const letsRef = useRef<HTMLSpanElement>(null);
+  const cookRef = useRef<HTMLSpanElement>(null);
+  const wordsWrapRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const el = sectionRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const scrollable = el.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) return;
-        setProgress(Math.min(1, Math.max(0, -rect.top / scrollable)));
-      });
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = el.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const zoomProgress = Math.min(1, progress / 0.56);
+      const overlayProgress = Math.max(0, Math.min(1, (progress - 0.44) / 0.42));
+
+      if (frameRef.current) {
+        frameRef.current.style.transform = `scale(${0.58 + zoomProgress * 0.46})`;
+      }
+
+      const split = zoomProgress * 55;
+      if (letsRef.current) {
+        letsRef.current.style.transform = `translate3d(${-split}%, 0, 0)`;
+      }
+      if (cookRef.current) {
+        cookRef.current.style.transform = `translate3d(${split}%, 0, 0)`;
+      }
+      if (wordsWrapRef.current) {
+        wordsWrapRef.current.style.opacity = String(Math.max(0, 1 - Math.max(0, (progress - 0.34) * 3.4)));
+      }
+      if (overlayRef.current) {
+        overlayRef.current.style.opacity = String(overlayProgress);
+        overlayRef.current.style.pointerEvents = overlayProgress > 0.25 ? "auto" : "none";
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  // Phase 1 (0 -> 0.55): Frame zooms from editorial card to full-viewport canvas while LET'S & COOK split outward
-  // Phase 2 (0.5 -> 1.0): Deep frosted blur rises + GET IN TOUCH white overlay fades in cleanly
-  const zoomProgress = Math.min(1, progress / 0.58);
-  const blurProgress = Math.max(0, Math.min(1, (progress - 0.45) / 0.42));
-
-  const frameScale = 0.54 + zoomProgress * 0.52;
-  const wordSplit = zoomProgress * 58;
-  const wordOpacity = Math.max(0, 1 - Math.max(0, (progress - 0.35) * 3.4));
-  const overlayOpacity = blurProgress;
 
   return (
     <section
       id="contact"
       ref={sectionRef}
-      className="relative h-[260vh] w-full bg-[#f0efec]"
+      className="relative h-[240vh] w-full bg-[#f0efec]"
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#f0efec]">
+      <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#f0efec]">
         {/* Expanding Three.js Monochrome Chess Diorama */}
         <div
+          ref={frameRef}
           className="relative h-full w-full overflow-hidden will-change-transform"
-          style={{
-            transform: `scale(${frameScale})`,
-            borderRadius: `${Math.max(0, (1 - zoomProgress) * 4)}px`,
-            boxShadow: zoomProgress < 0.9 ? "0 30px 90px rgba(0,0,0,0.1)" : "none",
-          }}
+          style={{ transform: "scale(0.58)" }}
         >
-          <div
-            className="h-full w-full transition-[filter] duration-150"
-            style={{
-              filter: `blur(${blurProgress * 18}px) brightness(${1 - blurProgress * 0.38})`,
-            }}
-          >
-            <LetsCookScene3D />
-          </div>
+          <LetsCookScene3D />
         </div>
 
-        {/* Split "LET'S" and "COOK" kinetic editorial words matching 0:30–0:32 of reference video */}
+        {/* Split "LET'S" and "COOK" kinetic editorial words */}
         <div
+          ref={wordsWrapRef}
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-between px-4 sm:px-14"
-          style={{ opacity: wordOpacity }}
         >
           <span
-            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a]"
-            style={{ transform: `translate3d(${-wordSplit}%, 0, 0)` }}
+            ref={letsRef}
+            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a] will-change-transform"
           >
             LET&apos;S
           </span>
           <span
-            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a]"
-            style={{ transform: `translate3d(${wordSplit}%, 0, 0)` }}
+            ref={cookRef}
+            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a] will-change-transform"
           >
             COOK
           </span>
         </div>
 
-        {/* Frosted "GET IN TOUCH" overlay fading in cleanly over the blurred 3D studio scene */}
+        {/* Static GPU-friendly frosted glass "GET IN TOUCH" overlay fading cleanly via opacity */}
         <div
-          className={`absolute inset-0 z-20 flex flex-col justify-between px-6 py-24 sm:px-14 text-[#f7f6f2] transition-opacity duration-200 ${
-            overlayOpacity > 0.25 ? "pointer-events-auto" : "pointer-events-none"
-          }`}
-          style={{ opacity: overlayOpacity }}
+          ref={overlayRef}
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-[#0b0b0c]/58 px-6 py-24 backdrop-blur-xl sm:px-14 text-[#f7f6f2] will-change-[opacity]"
+          style={{ opacity: 0 }}
         >
           <div className="my-auto max-w-2xl">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#f7f6f2]/70">

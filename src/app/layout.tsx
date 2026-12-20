@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${oswald.variable} ${plexMono.variable} scroll-smooth`}
+      className={`${inter.variable} ${oswald.variable} ${plexMono.variable}`}
     >
       <body className="bg-[#f0efec] font-sans text-[#0a0a0a] antialiased selection:bg-[#0a0a0a] selection:text-[#f0efec]">
         {children}

@@ -104,7 +104,8 @@ export default function WorkTunnelCanvas({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDpr = width < 768 ? 1.3 : 1.7;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(width, height);
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
@@ -114,7 +115,8 @@ export default function WorkTunnelCanvas({
     const spacing = cardWidth * 1.18;
     const totalWidth = projects.length * spacing;
 
-    const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight, 36, 20);
+    // Lean curved plane tessellation (smooth bend with 60% fewer vertices)
+    const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight, 20, 10);
     const textures: THREE.CanvasTexture[] = [];
     const materials: THREE.ShaderMaterial[] = [];
     const meshes: THREE.Mesh[] = [];
@@ -205,6 +207,24 @@ export default function WorkTunnelCanvas({
     };
     window.addEventListener("resize", handleResize);
 
+    // Pause rendering off-screen & only raycast when pointer moved
+    let isVisible = false;
+    let pointerDirty = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? false;
+      },
+      { rootMargin: "120px 0px", threshold: 0.01 }
+    );
+    observer.observe(container);
+
+    const onPointerMove = (e: PointerEvent) => {
+      updatePointer(e);
+      pointerDirty = true;
+    };
+    renderer.domElement.removeEventListener("pointermove", updatePointer);
+    renderer.domElement.addEventListener("pointermove", onPointerMove, { passive: true });
+
     const clock = new THREE.Clock();
     let currentProgress = 0;
     let lastActive = -1;
@@ -212,16 +232,17 @@ export default function WorkTunnelCanvas({
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      if (!isVisible) return;
+
       const t = clock.getElapsedTime();
 
       const target = progressRef.current;
       const delta = target - currentProgress;
-      currentProgress += delta * 0.085;
-      const velocity = THREE.MathUtils.clamp(delta * 18, -2.5, 2.5);
+      currentProgress += delta * 0.095;
+      const velocity = THREE.MathUtils.clamp(delta * 16, -2.2, 2.2);
 
       const scrollOffset = currentProgress * (totalWidth - spacing);
 
-      // Determine center active card
       const centerIdx = Math.round(scrollOffset / spacing);
       const clampedIdx = THREE.MathUtils.clamp(centerIdx, 0, projects.length - 1);
       if (clampedIdx !== lastActive) {
@@ -229,11 +250,13 @@ export default function WorkTunnelCanvas({
         activeRef.current?.(clampedIdx);
       }
 
-      // Raycast hover
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(meshes);
-      hoveredIndex = hits.length > 0 ? (hits[0].object.userData.index as number) : -1;
-      renderer.domElement.style.cursor = hoveredIndex >= 0 ? "pointer" : "default";
+      if (pointerDirty) {
+        pointerDirty = false;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(meshes);
+        hoveredIndex = hits.length > 0 ? (hits[0].object.userData.index as number) : -1;
+        renderer.domElement.style.cursor = hoveredIndex >= 0 ? "pointer" : "default";
+      }
 
       meshes.forEach((mesh, idx) => {
         const baseX = idx * spacing - scrollOffset;
@@ -260,7 +283,8 @@ export default function WorkTunnelCanvas({
 
     return () => {
       cancelAnimationFrame(rafId);
-      renderer.domElement.removeEventListener("pointermove", updatePointer);
+      observer.disconnect();
+      renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.domElement.removeEventListener("pointerdown", handleClick);
       renderer.domElement.removeEventListener("pointerleave", handleLeave);
       window.removeEventListener("resize", handleResize);

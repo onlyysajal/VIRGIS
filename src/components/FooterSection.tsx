@@ -91,12 +91,12 @@ export default function FooterSection({ services, onOpenContact }: FooterSection
         </div>
       </div>
 
-      {/* Monumental bottom wordmark spanning full width matching 0:35 of reference video */}
-      <div className="-mx-5 overflow-hidden px-1 sm:-mx-10 sm:px-3">
+      {/* Monumental bottom wordmark spanning full width with crisp vertical room */}
+      <div className="-mx-5 overflow-hidden px-2 pb-4 sm:-mx-10 sm:px-4 sm:pb-6">
         <div
           aria-hidden="true"
-          className="font-display select-none text-center font-black uppercase leading-[0.72] tracking-[-0.035em] text-[#0a0a0a]"
-          style={{ fontSize: "clamp(5rem, 25vw, 24rem)" }}
+          className="font-display select-none text-center font-black uppercase leading-[0.88] tracking-[-0.025em] text-[#0a0a0a]"
+          style={{ fontSize: "clamp(4.2rem, 19vw, 17rem)" }}
         >
           VIRGIS
         </div>

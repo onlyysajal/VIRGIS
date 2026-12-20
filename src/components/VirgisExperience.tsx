@@ -25,12 +25,18 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
   const [contactService, setContactService] = useState<string | undefined>(undefined);
   const [introDone, setIntroDone] = useState(false);
 
-  // Smooth inertial scrolling via Lenis (matching luxury studio scroll feel)
+  // Smooth inertial scrolling on desktop only; mobile keeps native touch inertia
   useEffect(() => {
+    const isTouch =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch) return;
+
     const lenis = new Lenis({
-      duration: 1.15,
+      lerp: 0.11,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
+      wheelMultiplier: 0.95,
+      syncTouch: false,
     });
 
     let rafId = 0;

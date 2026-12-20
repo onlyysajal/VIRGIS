@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { ServiceItem } from "@/lib/types";
 
@@ -32,6 +32,7 @@ function ServiceVisual({ theme }: { theme: ServiceItem["theme"] }) {
           <img
             src="/images/work-velox.jpg"
             alt="Three.js WebGL interface layers"
+            loading="lazy"
             className="h-full w-full object-cover opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -61,6 +62,7 @@ function ServiceVisual({ theme }: { theme: ServiceItem["theme"] }) {
           <img
             src="/images/work-atelier.jpg"
             alt="Architectural brand redesign"
+            loading="lazy"
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-black/20" />
@@ -73,9 +75,7 @@ function ServiceVisual({ theme }: { theme: ServiceItem["theme"] }) {
             <div
               key={i}
               style={{ height: `${pct}%` }}
-              className={`flex-1 transition-all duration-500 ${
-                i > 6 ? "bg-[#c8ff00]" : "bg-white/25"
-              }`}
+              className={`flex-1 ${i > 6 ? "bg-[#c8ff00]" : "bg-white/25"}`}
             />
           ))}
         </div>
@@ -84,70 +84,88 @@ function ServiceVisual({ theme }: { theme: ServiceItem["theme"] }) {
 }
 
 export default function ServicesSection({ services, onBookService }: ServicesSectionProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const trackRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const el = trackRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const scrollable = el.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) return;
-        setProgress(Math.min(1, Math.max(0, -rect.top / scrollable)));
-      });
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const el = trackRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = el.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const p = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+      if (titleRef.current) {
+        titleRef.current.style.opacity = String(1 - p * 0.6);
+        titleRef.current.style.transform = `translate3d(${-p * 6}%, -12%, 0)`;
+      }
+      if (rowRef.current) {
+        const tx = 14 - p * 68;
+        rowRef.current.style.transform = `translate3d(${tx}vw, 0, 0)`;
+      }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${Math.max(0.06, p)})`;
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  // Horizontal parallax travel for service cards over the pinned giant "SERVICES" wordmark
-  const translateX = 18 - progress * 72;
 
   return (
     <section
       id="services"
       ref={trackRef}
-      className="relative h-[280vh] w-full bg-[#f0efec] text-[#0a0a0a]"
+      className="relative h-[260vh] w-full bg-[#f0efec] text-[#0a0a0a]"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden bg-[#f0efec]">
-        {/* Subtle top eyebrow */}
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#f0efec]">
         <div className="absolute left-5 right-5 top-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#0c0c0c]/55 sm:left-10 sm:right-10">
           <span>Capabilities</span>
           <span>01 — 0{services.length}</span>
         </div>
 
-        {/* Giant monumental "SERVICES" wordmark anchored behind the sliding cards */}
         <h2
+          ref={titleRef}
           aria-hidden="true"
-          className="font-display pointer-events-none select-none whitespace-nowrap px-4 sm:px-10 font-black uppercase leading-[0.82] tracking-[-0.03em] text-[#0a0a0a]"
+          className="font-display pointer-events-none select-none whitespace-nowrap px-4 sm:px-10 font-black uppercase leading-[0.86] tracking-[-0.03em] text-[#0a0a0a] will-change-transform"
           style={{
-            fontSize: "clamp(5.2rem, 19vw, 18rem)",
-            opacity: 1 - progress * 0.62,
-            transform: `translate3d(${-progress * 6}%, -12%, 0)`,
+            fontSize: "clamp(4.6rem, 18vw, 17rem)",
+            transform: "translate3d(0, -12%, 0)",
           }}
         >
           SERVICES
         </h2>
 
-        {/* Horizontal scroll-linked card row sliding right across the pinned title */}
         <div
-          className="relative z-10 -mt-12 sm:-mt-20 flex items-stretch gap-5 sm:gap-7 px-5 sm:px-10 will-change-transform"
-          style={{
-            transform: `translate3d(${translateX}vw, 0, 0)`,
-          }}
+          ref={rowRef}
+          className="relative z-10 -mt-10 sm:-mt-16 flex items-stretch gap-5 sm:gap-7 px-5 sm:px-10 will-change-transform"
+          style={{ transform: "translate3d(14vw, 0, 0)" }}
         >
           {services.map((service) => (
             <article
               key={service.id}
-              className="group flex w-[290px] sm:w-[340px] shrink-0 flex-col justify-between border border-[#0a0a0a]/12 bg-[#f7f6f3]/92 p-5 sm:p-6 backdrop-blur-md shadow-[0_18px_50px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0a0a0a]/40 hover:shadow-[0_24px_60px_rgba(0,0,0,0.12)]"
+              className="group flex w-[280px] sm:w-[335px] shrink-0 flex-col justify-between border border-[#0a0a0a]/12 bg-[#f7f6f3] p-5 sm:p-6 shadow-[0_14px_40px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1.5 hover:border-[#0a0a0a]/35"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a]/50">
@@ -182,7 +200,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
               <button
                 type="button"
                 onClick={() => onBookService(service.title)}
-                className="mt-5 flex w-full cursor-pointer items-center justify-between border-t border-[#0a0a0a]/12 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a] transition-colors group-hover:text-[#0a0a0a]"
+                className="mt-5 flex w-full cursor-pointer items-center justify-between border-t border-[#0a0a0a]/12 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -191,11 +209,11 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
           ))}
         </div>
 
-        {/* Minimal scroll progress hairline */}
-        <div className="absolute bottom-8 left-5 right-5 sm:left-10 sm:right-10 h-[1px] bg-[#0a0a0a]/12">
+        <div className="absolute bottom-8 left-5 right-5 sm:left-10 sm:right-10 h-[1px] bg-[#0a0a0a]/12 overflow-hidden">
           <div
-            className="h-full bg-[#0a0a0a] transition-all duration-75"
-            style={{ width: `${Math.max(8, progress * 100)}%` }}
+            ref={barRef}
+            className="h-full w-full origin-left bg-[#0a0a0a] will-change-transform"
+            style={{ transform: "scaleX(0.06)" }}
           />
         </div>
       </div>

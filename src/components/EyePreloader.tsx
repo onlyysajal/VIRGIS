@@ -7,92 +7,72 @@ interface EyePreloaderProps {
 }
 
 export default function EyePreloader({ onComplete }: EyePreloaderProps) {
-  const [pupil, setPupil] = useState({ x: 0, y: 0 });
-  const [blink, setBlink] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      setPupil({ x: nx * 16, y: ny * 9 });
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
+    // Always start at top & lock page scroll during the auto-play eye intro
+    if (window.scrollY !== 0) {
+      window.scrollTo(0, 0);
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    // Choreographed editorial eye sequence matching the reference video
-    const t1 = setTimeout(() => setPupil({ x: -12, y: -2 }), 350);
-    const t2 = setTimeout(() => setBlink(true), 880);
-    const t3 = setTimeout(() => setBlink(false), 1120);
-    const t4 = setTimeout(() => setPupil({ x: 10, y: 1 }), 1380);
-    const t5 = setTimeout(() => setBlink(true), 1780);
-    const t6 = setTimeout(() => setBlink(false), 1980);
-    const t7 = setTimeout(() => setExiting(true), 2250);
-    const t8 = setTimeout(() => {
+    // Automatically open main page right after the eyes scan around & lock straight ahead
+    const exitTimer = setTimeout(() => {
+      setExiting(true);
+    }, 3450);
+
+    const doneTimer = setTimeout(() => {
+      document.body.style.overflow = prevOverflow;
       setRemoved(true);
       onComplete();
-    }, 2950);
+    }, 4200);
 
     return () => {
-      window.removeEventListener("pointermove", onMove);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
-      clearTimeout(t5);
-      clearTimeout(t6);
-      clearTimeout(t7);
-      clearTimeout(t8);
+      document.body.style.overflow = prevOverflow;
+      clearTimeout(exitTimer);
+      clearTimeout(doneTimer);
     };
   }, [onComplete]);
 
   if (removed) return null;
 
   const handleSkip = () => {
+    if (exiting) return;
     setExiting(true);
     setTimeout(() => {
+      document.body.style.overflow = "";
       setRemoved(true);
       onComplete();
-    }, 450);
+    }, 520);
   };
 
   return (
     <div
       onClick={handleSkip}
       role="dialog"
-      aria-label="VIRGIS Studio intro"
-      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#050505] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        exiting ? "pointer-events-none opacity-0 scale-110" : "opacity-100 scale-100"
+      aria-label="VIRGIS Studio intro animation"
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#000000] will-change-transform transition-all duration-[750ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        exiting ? "pointer-events-none opacity-0 scale-[1.08]" : "opacity-100 scale-100"
       }`}
     >
       <div className="flex items-center gap-12 sm:gap-20">
         {[0, 1].map((idx) => (
           <div
             key={idx}
-            className="relative h-14 w-24 sm:h-20 sm:w-36 overflow-hidden transition-transform duration-150 ease-out"
-            style={{
-              borderRadius: blink ? "9999px" : "52% 48% 50% 50% / 58% 58% 42% 42%",
-              backgroundColor: "#f7f6f2",
-              transform: blink ? "scaleY(0.11)" : "scaleY(1)",
-              boxShadow: "0 0 40px rgba(255,255,255,0.08)",
-            }}
+            className="eye-shell relative h-[54px] w-[96px] sm:h-[78px] sm:w-[138px] overflow-hidden bg-[#f7f6f2] will-change-transform"
           >
-            {/* Dark iris + pupil */}
-            <div
-              className="absolute left-1/2 top-1/2 flex h-10 w-10 sm:h-12 sm:w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#070707] transition-transform duration-300 ease-out"
-              style={{
-                transform: `translate(calc(-50% + ${pupil.x}px), calc(-50% + ${pupil.y}px))`,
-              }}
-            >
-              <div className="h-2.5 w-2.5 -translate-x-1.5 -translate-y-1.5 rounded-full bg-[#f7f6f2]" />
+            <div className="eye-pupil absolute left-1/2 top-1/2 h-[36px] w-[36px] sm:h-[48px] sm:w-[48px] rounded-full bg-[#060606] will-change-transform">
+              <div className="absolute left-[7px] top-[7px] sm:left-[9px] sm:top-[9px] h-[9px] w-[9px] sm:h-[11px] sm:w-[11px] rounded-full bg-[#f7f6f2]" />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="mt-16 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[#f0efec]/45">
-        <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#f0efec]/60" />
-        VIRGIS STUDIO — CLICK TO ENTER
+      <div className="mt-16 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-[#f0efec]/40">
+        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#f0efec]/55" />
+        VIRGIS STUDIO
       </div>
     </div>
   );

@@ -28,23 +28,23 @@ export default function LetsCookScene3D() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDpr = width < 768 ? 1.25 : 1.65;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.BasicShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     // Soft editorial cyclorama lighting
-    scene.add(new THREE.AmbientLight("#f5f4f0", 0.72));
+    scene.add(new THREE.AmbientLight("#f5f4f0", 0.78));
 
     const key = new THREE.DirectionalLight("#ffffff", 2.4);
     key.position.set(4.5, 6.8, 3.8);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.radius = 4;
+    key.shadow.mapSize.set(512, 512);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 20;
     key.shadow.camera.left = -4.5;
@@ -201,11 +201,22 @@ export default function LetsCookScene3D() {
     };
     window.addEventListener("resize", onResize);
 
+    let isVisible = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? false;
+      },
+      { rootMargin: "160px 0px", threshold: 0.01 }
+    );
+    observer.observe(container);
+
     const clock = new THREE.Clock();
     let rafId = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      if (!isVisible) return;
+
       const t = clock.getElapsedTime();
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
@@ -224,6 +235,7 @@ export default function LetsCookScene3D() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
       cbTex.dispose();
