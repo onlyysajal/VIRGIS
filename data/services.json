@@ -1,0 +1,52 @@
+[
+  {
+    "id": "web-design-uiux",
+    "index": "01",
+    "title": "Web Design & UI/UX",
+    "tagline": "Editorial craft meets conversion",
+    "description": "Crafting responsive, high-impact interfaces with unmistakable typography, razor-sharp hierarchy, and tactile micro-interactions built to convert.",
+    "deliverables": ["Art Direction", "Design Systems", "Interactive Prototypes", "Responsive UI"],
+    "accent": "#0a0a0a",
+    "theme": "editorial"
+  },
+  {
+    "id": "threejs-webgl",
+    "index": "02",
+    "title": "Three.js & WebGL 3D",
+    "tagline": "Real-time cinema in the browser",
+    "description": "Building bespoke 3D scenes, custom GLSL shaders, interactive product visualizers, and scroll-driven spatial storytelling that runs at a silky 60 FPS.",
+    "deliverables": ["Custom GLSL Shaders", "3D Product Stages", "Scroll Choreography", "Perf Optimization"],
+    "accent": "#111111",
+    "theme": "webgl"
+  },
+  {
+    "id": "fullstack-engineering",
+    "index": "03",
+    "title": "Full-Stack Next.js & Node.js",
+    "tagline": "Architected for speed and scale",
+    "description": "Developing production-grade web applications with Next.js App Router, resilient Node.js APIs, authentication, databases, and zero-downtime cloud infrastructure.",
+    "deliverables": ["Next.js Architecture", "Node.js APIs", "Database Design", "CI/CD & Hosting"],
+    "accent": "#0a0a0a",
+    "theme": "fullstack"
+  },
+  {
+    "id": "brand-redesign",
+    "index": "04",
+    "title": "Brand Sites & Redesigns",
+    "tagline": "Turn visitors into believers",
+    "description": "Transforming dated websites into iconic digital flagships with cohesive identity systems, sharp narrative pacing, and measurable uplift in qualified leads.",
+    "deliverables": ["Visual Rebrand", "UX Audits", "Motion Language", "Migration & SEO"],
+    "accent": "#0a0a0a",
+    "theme": "rebrand"
+  },
+  {
+    "id": "dashboards-saas",
+    "index": "05",
+    "title": "Dashboards & Web Apps",
+    "tagline": "Complex data, effortless clarity",
+    "description": "Designing and shipping real-time SaaS platforms, analytics dashboards, internal ops tools, and admin panels engineered for speed and daily delight.",
+    "deliverables": ["SaaS Interfaces", "Real-Time Charts", "Role-Based Access", "API Integrations"],
+    "accent": "#0a0a0a",
+    "theme": "dashboard"
+  }
+]

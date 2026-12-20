@@ -1,0 +1,283 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import type { ProjectItem } from "@/lib/types";
+import { createProjectTexture } from "@/lib/canvasTextures";
+
+interface WorkTunnelCanvasProps {
+  projects: ProjectItem[];
+  progressRef: React.MutableRefObject<number>;
+  onSelectProject: (project: ProjectItem) => void;
+  onActiveIndexChange?: (index: number) => void;
+}
+
+const VERTEX_SHADER = /* glsl */ `
+  uniform float uScrollVelocity;
+  uniform float uCurve;
+  uniform float uTime;
+  uniform float uHover;
+  varying vec2 vUv;
+  varying float vDepth;
+
+  void main() {
+    vUv = uv;
+    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+
+    // Panoramic curved barrel bend matching the editorial WebGL showcase tunnel
+    float xNorm = worldPos.x / 6.5;
+    float curveZ = - (xNorm * xNorm) * uCurve;
+    float curveY = sin(worldPos.x * 0.35 + uTime * 0.35) * 0.08;
+    float velWave = sin(uv.y * 3.14159) * uScrollVelocity * 0.85;
+
+    worldPos.z += curveZ + velWave + uHover * 0.32;
+    worldPos.y += curveY;
+
+    vec4 mvPos = viewMatrix * worldPos;
+    vDepth = -mvPos.z;
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  uniform sampler2D uTexture;
+  uniform float uScrollVelocity;
+  uniform float uHover;
+  uniform float uDim;
+  varying vec2 vUv;
+  varying float vDepth;
+
+  void main() {
+    // Subtle RGB chromatic split proportional to scroll speed & hover
+    float shift = clamp(abs(uScrollVelocity) * 0.008 + uHover * 0.0025, 0.0, 0.015);
+    float r = texture2D(uTexture, vUv + vec2(shift, 0.0)).r;
+    float g = texture2D(uTexture, vUv).g;
+    float b = texture2D(uTexture, vUv - vec2(shift, 0.0)).b;
+
+    vec3 color = vec3(r, g, b);
+
+    // Subtle rounded-frame vignette
+    vec2 center = vUv - 0.5;
+    float vig = 1.0 - smoothstep(0.46, 0.72, length(center));
+    color *= mix(0.88, 1.06, vig);
+
+    // Highlight on hover
+    color *= mix(uDim, 1.08, uHover);
+
+    // Slight depth fog into obsidian black
+    float fog = smoothstep(14.0, 4.5, vDepth);
+    color = mix(vec3(0.02, 0.02, 0.02), color, clamp(fog, 0.25, 1.0));
+
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
+
+export default function WorkTunnelCanvas({
+  projects,
+  progressRef,
+  onSelectProject,
+  onActiveIndexChange,
+}: WorkTunnelCanvasProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const selectRef = useRef(onSelectProject);
+  const activeRef = useRef(onActiveIndexChange);
+  selectRef.current = onSelectProject;
+  activeRef.current = onActiveIndexChange;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || projects.length === 0) return;
+
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#050505");
+
+    const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 60);
+    camera.position.set(0, 0, 7.2);
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+    container.innerHTML = "";
+    container.appendChild(renderer.domElement);
+
+    const cardWidth = width < 768 ? 4.4 : 6.2;
+    const cardHeight = cardWidth * 0.625;
+    const spacing = cardWidth * 1.18;
+    const totalWidth = projects.length * spacing;
+
+    const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight, 36, 20);
+    const textures: THREE.CanvasTexture[] = [];
+    const materials: THREE.ShaderMaterial[] = [];
+    const meshes: THREE.Mesh[] = [];
+
+    projects.forEach((project, idx) => {
+      const tex = createProjectTexture(project);
+      textures.push(tex);
+
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: VERTEX_SHADER,
+        fragmentShader: FRAGMENT_SHADER,
+        uniforms: {
+          uTexture: { value: tex },
+          uScrollVelocity: { value: 0 },
+          uCurve: { value: width < 768 ? 0.55 : 0.9 },
+          uTime: { value: 0 },
+          uHover: { value: 0 },
+          uDim: { value: 0.94 },
+        },
+        transparent: false,
+      });
+      materials.push(mat);
+
+      const mesh = new THREE.Mesh(geometry, mat);
+      mesh.position.x = idx * spacing;
+      mesh.userData = { project, index: idx };
+      meshes.push(mesh);
+      scene.add(mesh);
+    });
+
+    // Ambient subtle dust particles in 3D space for tunnel depth
+    const particleCount = 160;
+    const pPositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      pPositions[i * 3] = (Math.random() - 0.5) * 26;
+      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: "#d4d4ce",
+      size: 0.035,
+      transparent: true,
+      opacity: 0.42,
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-10, -10);
+    let hoveredIndex = -1;
+
+    const updatePointer = (e: PointerEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    const handleClick = (e: PointerEvent) => {
+      updatePointer(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(meshes);
+      if (hits.length > 0) {
+        const project = hits[0].object.userData.project as ProjectItem;
+        selectRef.current(project);
+      }
+    };
+
+    const handleLeave = () => {
+      pointer.set(-10, -10);
+      hoveredIndex = -1;
+      renderer.domElement.style.cursor = "grab";
+    };
+
+    renderer.domElement.addEventListener("pointermove", updatePointer);
+    renderer.domElement.addEventListener("pointerdown", handleClick);
+    renderer.domElement.addEventListener("pointerleave", handleLeave);
+
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener("resize", handleResize);
+
+    const clock = new THREE.Clock();
+    let currentProgress = 0;
+    let lastActive = -1;
+    let rafId = 0;
+
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      const target = progressRef.current;
+      const delta = target - currentProgress;
+      currentProgress += delta * 0.085;
+      const velocity = THREE.MathUtils.clamp(delta * 18, -2.5, 2.5);
+
+      const scrollOffset = currentProgress * (totalWidth - spacing);
+
+      // Determine center active card
+      const centerIdx = Math.round(scrollOffset / spacing);
+      const clampedIdx = THREE.MathUtils.clamp(centerIdx, 0, projects.length - 1);
+      if (clampedIdx !== lastActive) {
+        lastActive = clampedIdx;
+        activeRef.current?.(clampedIdx);
+      }
+
+      // Raycast hover
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(meshes);
+      hoveredIndex = hits.length > 0 ? (hits[0].object.userData.index as number) : -1;
+      renderer.domElement.style.cursor = hoveredIndex >= 0 ? "pointer" : "default";
+
+      meshes.forEach((mesh, idx) => {
+        const baseX = idx * spacing - scrollOffset;
+        mesh.position.x = baseX;
+        mesh.rotation.y = THREE.MathUtils.clamp(-baseX * 0.085, -0.48, 0.48);
+
+        const distFromCenter = Math.abs(baseX) / spacing;
+        const targetDim = THREE.MathUtils.clamp(1.0 - distFromCenter * 0.28, 0.42, 1.0);
+
+        const mat = materials[idx];
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uScrollVelocity.value = velocity;
+        mat.uniforms.uDim.value += (targetDim - mat.uniforms.uDim.value) * 0.1;
+
+        const targetHover = idx === hoveredIndex ? 1.0 : 0.0;
+        mat.uniforms.uHover.value += (targetHover - mat.uniforms.uHover.value) * 0.12;
+      });
+
+      particles.rotation.y = t * 0.015 + currentProgress * 0.35;
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      renderer.domElement.removeEventListener("pointermove", updatePointer);
+      renderer.domElement.removeEventListener("pointerdown", handleClick);
+      renderer.domElement.removeEventListener("pointerleave", handleLeave);
+      window.removeEventListener("resize", handleResize);
+      geometry.dispose();
+      pGeo.dispose();
+      pMat.dispose();
+      textures.forEach((t) => t.dispose());
+      materials.forEach((m) => m.dispose());
+      renderer.dispose();
+    };
+  }, [projects, progressRef]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="h-full w-full"
+      aria-label="Interactive Three.js 3D curved project showcase tunnel"
+    />
+  );
+}

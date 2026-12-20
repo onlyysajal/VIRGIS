@@ -1,0 +1,136 @@
+[
+  {
+    "id": "anatomy-os",
+    "slug": "anatomy-os",
+    "index": "01",
+    "title": "ANATOMY — 3D",
+    "subtitle": "Interactive Spatial Experience",
+    "client": "Kinetik Labs",
+    "year": "2026",
+    "category": "Three.js / WebGL",
+    "accent": "#c8ff00",
+    "bgTone": "#08090a",
+    "theme": "anatomy",
+    "metrics": [
+      { "label": "Frame Rate", "value": "60 FPS" },
+      { "label": "Avg. Session", "value": "4m 18s" },
+      { "label": "Conversion", "value": "+142%" }
+    ],
+    "stack": ["Three.js", "GLSL Shaders", "Next.js", "Node.js", "TypeScript"],
+    "summary": "A surgical real-time WebGL flagship showcasing procedural glass geometry, custom post-processing shaders, and kinetic scroll choreography for a biotech design lab.",
+    "challenge": "Communicating deeply technical product architecture without burying visitors in static PDFs or sluggish 3D downloads.",
+    "solution": "We engineered a custom shader pipeline under 320 KB with progressive level-of-detail geometry, instant frame-one interaction, and Node.js telemetry APIs."
+  },
+  {
+    "id": "velox-spatial",
+    "slug": "velox-spatial",
+    "index": "02",
+    "title": "VELOX — CLOUD",
+    "subtitle": "Spatial SaaS Interface & API",
+    "client": "Velox Systems",
+    "year": "2026",
+    "category": "Full-Stack / UI",
+    "accent": "#6ec8ff",
+    "bgTone": "#09131f",
+    "image": "/images/work-velox.jpg",
+    "theme": "velox",
+    "metrics": [
+      { "label": "Latency", "value": "38 ms" },
+      { "label": "Signups", "value": "+210%" },
+      { "label": "Lighthouse", "value": "99 / 100" }
+    ],
+    "stack": ["Next.js 15", "Node.js", "Three.js", "PostgreSQL", "Tailwind"],
+    "summary": "Layered frosted-glass product launch site and live dashboard architecture for a next-gen cloud compute platform, pairing editorial calm with high-density engineering clarity.",
+    "challenge": "Enterprise buyers expected institutional trust, while founders wanted a product story that felt effortlessly futuristic.",
+    "solution": "We merged WebGL depth layers with an ultra-fast SSR Next.js marketing engine backed by Node.js edge APIs for interactive pricing and live status metrics."
+  },
+  {
+    "id": "atelier-nocturne",
+    "slug": "atelier-nocturne",
+    "index": "03",
+    "title": "ATELIER — FORM",
+    "subtitle": "Brutalist Architecture Flagship",
+    "client": "Studio Vesper",
+    "year": "2025",
+    "category": "Brand / Editorial",
+    "accent": "#e5b887",
+    "bgTone": "#141210",
+    "image": "/images/work-atelier.jpg",
+    "theme": "atelier",
+    "metrics": [
+      { "label": "Inquiries", "value": "3.4×" },
+      { "label": "Bounce Rate", "value": "-41%" },
+      { "label": "Press", "value": "12 Features" }
+    ],
+    "stack": ["Next.js", "WebGL", "Lenis", "Node.js", "Headless CMS"],
+    "summary": "Monolithic digital gallery for an architectural practice. Sweeping concrete shadows, monumental grotesque typography, and tactile inertia scrolling make every project feel like a physical exhibition.",
+    "challenge": "Translating massive concrete spatial volume onto flat laptop and mobile screens without losing atmosphere.",
+    "solution": "Choreographed full-bleed typographic masks, warm directional light shifts, and adaptive image delivery orchestrated through a lightweight Node.js API."
+  },
+  {
+    "id": "monolith-audio",
+    "slug": "monolith-audio",
+    "index": "04",
+    "title": "MONOLITH — 09",
+    "subtitle": "Hardware Launch & 3D Configurator",
+    "client": "Monolith Acoustics",
+    "year": "2025",
+    "category": "3D Commerce",
+    "accent": "#ff4d2e",
+    "bgTone": "#0d0909",
+    "theme": "monolith",
+    "metrics": [
+      { "label": "Pre-Orders", "value": "$1.8M" },
+      { "label": "Drop-off", "value": "-36%" },
+      { "label": "Load Time", "value": "0.9s" }
+    ],
+    "stack": ["Three.js", "Next.js", "Node.js", "Stripe API", "Web Audio"],
+    "summary": "An audio-reactive product launch featuring precision anodized industrial shaders, kinetic editorial headlines, and instant Node.js-powered order reservations.",
+    "challenge": "Selling a flagship $2,400 studio speaker online where tactile craft normally closes the sale in person.",
+    "solution": "We built real-time surface inspection, crisp acoustic storytelling chapters, and a frictionless checkout drawer integrated with Node.js inventory locks."
+  },
+  {
+    "id": "luka-editorial",
+    "slug": "luka-editorial",
+    "index": "05",
+    "title": "LUKA — ARCHIVE",
+    "subtitle": "Interactive Creative Portfolio",
+    "client": "Luka Moreau",
+    "year": "2026",
+    "category": "Motion / Identity",
+    "accent": "#3b82f6",
+    "bgTone": "#071022",
+    "theme": "luka",
+    "metrics": [
+      { "label": "Awards", "value": "SOTD × 2" },
+      { "label": "Shares", "value": "48K+" },
+      { "label": "Speed", "value": "98 / 100" }
+    ],
+    "stack": ["Three.js", "GLSL", "React 19", "Next.js", "Node.js"],
+    "summary": "Electric cobalt meets Swiss typography. A kinetic WebGL portfolio engine with warped scroll cylinders, custom cursor physics, and seamless light-to-dark scene inversions.",
+    "challenge": "Standing out in a sea of identical minimalist agency templates while keeping navigation effortless.",
+    "solution": "Designed a signature portal transition and curved 3D filmstrip shader where scrolling bends reality without ever sacrificing readability."
+  },
+  {
+    "id": "nexus-core",
+    "slug": "nexus-core",
+    "index": "06",
+    "title": "NEXUS — SYSTEM",
+    "subtitle": "Design System & Developer Portal",
+    "client": "Nexus Protocol",
+    "year": "2025",
+    "category": "Systems / Docs",
+    "accent": "#f5f5f0",
+    "bgTone": "#0a0a0c",
+    "theme": "nexus",
+    "metrics": [
+      { "label": "Components", "value": "140+" },
+      { "label": "Teams", "value": "620" },
+      { "label": "NPS", "value": "89" }
+    ],
+    "stack": ["Next.js", "Node.js", "TypeScript", "Three.js", "OpenAPI"],
+    "summary": "A brutalist developer ecosystem and interactive design-token playground uniting engineering docs, API explorers, and real-time component previews in one high-speed shell.",
+    "challenge": "Fragmented docs across three legacy portals created onboarding friction for hundreds of partner engineers.",
+    "solution": "Unified documentation, live REST sandboxes, and visual token inspectors inside a blazing Next.js App Router + Node.js API layer."
+  }
+]
