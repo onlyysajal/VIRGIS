@@ -62,7 +62,7 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
   }, []);
 
   return (
-    <main className={`relative min-h-screen w-full bg-[#f0efec] ${!introDone ? "overflow-x-hidden" : ""}`}>
+    <main className={`relative min-h-screen w-full bg-[#f6f6f3] ${!introDone ? "overflow-x-hidden" : ""}`}>
       <EyePreloader onComplete={handleIntroComplete} />
       <Navbar onOpenContact={() => handleOpenContact()} />
 

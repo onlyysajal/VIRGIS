@@ -9,7 +9,7 @@ interface FooterSectionProps {
 
 export default function FooterSection({ services, onOpenContact }: FooterSectionProps) {
   return (
-    <footer className="relative overflow-hidden bg-[#f0efec] px-5 pt-24 pb-0 text-[#0a0a0a] sm:px-10">
+    <footer className="relative overflow-hidden bg-[#f6f6f3] px-5 pt-24 pb-0 text-[#09090b] sm:px-10">
       <div className="mx-auto max-w-6xl">
         {/* Top tagline + rounded pill contact button */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-[#0a0a0a]/12 pb-14 sm:flex-row sm:items-end">

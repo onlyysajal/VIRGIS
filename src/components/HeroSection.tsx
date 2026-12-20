@@ -44,8 +44,9 @@ export default function HeroSection() {
       }
 
       if (wordmarkRef.current) {
-        const scale = 1 + progress * 0.18;
-        wordmarkRef.current.style.transform = `translate3d(0, ${progress * 16}px, 0) scale(${scale})`;
+        // Gentle subtle parallax only (avoids vector raster blur from big CSS scale)
+        const scale = 1 + progress * 0.04;
+        wordmarkRef.current.style.transform = `translate3d(0, ${progress * 14}px, 0) scale(${scale})`;
       }
 
       if (portalRef.current) {
@@ -85,20 +86,20 @@ export default function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative h-[190vh] w-full bg-[#f0efec]"
+      className="relative h-[190vh] w-full bg-[#f6f6f3]"
     >
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#f0efec]">
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#f6f6f3]">
         {/* Top subtle studio bar */}
         <div className="flex items-start justify-between px-5 pt-20 sm:px-10">
           <div
             ref={statusLeftRef}
-            className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.2em] text-[#0c0c0c]/55"
+            className="hidden sm:block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/72"
           >
             Digital Design &amp; WebGL Studio
           </div>
           <div
             ref={statusRightRef}
-            className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.2em] text-[#0c0c0c]/55"
+            className="hidden sm:block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/72"
           >
             Est. 2026 — Worldwide
           </div>
@@ -112,37 +113,37 @@ export default function HeroSection() {
           >
             <div
               ref={captionLeftRef}
-              className="hidden md:flex absolute left-4 lg:left-12 bottom-6 flex-col font-mono text-[10px] font-medium uppercase leading-[1.45] tracking-[0.18em] text-[#0c0c0c]/75"
+              className="hidden md:flex absolute left-4 lg:left-12 bottom-6 flex-col font-mono text-[10px] font-semibold uppercase leading-[1.48] tracking-[0.18em] text-[#09090b]/85"
             >
               <span>Scroll to</span>
               <span>explore the</span>
               <span>frames</span>
             </div>
 
-            {/* Borderless transparent 3D canvas floating directly over #f0efec */}
+            {/* Borderless transparent 3D canvas floating directly over #f6f6f3 */}
             <div className="relative h-[300px] w-[300px] sm:h-[380px] sm:w-[440px] lg:h-[420px] lg:w-[540px]">
               <HeroSculpture3D />
             </div>
 
             <div
               ref={captionRightRef}
-              className="hidden lg:flex absolute right-10 top-6 max-w-[185px] flex-col gap-2 text-right"
+              className="hidden lg:flex absolute right-10 top-6 max-w-[195px] flex-col gap-2 text-right"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#0c0c0c]/55">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#09090b]/75">
                 Next.js · Three.js · Node.js
               </p>
-              <p className="text-[12px] leading-relaxed text-[#0c0c0c]/70">
+              <p className="text-[12.5px] leading-relaxed text-[#09090b]/82">
                 We craft memorable websites that refuse to look like templates.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Monumental bottom wordmark — crisp, balanced, FULLY visible with ZERO clipping */}
+        {/* Monumental bottom wordmark — razor-sharp carbon black */}
         <div className="relative z-10 w-full px-3 pb-4 pt-1 sm:px-6 sm:pb-6">
           <h1
             ref={wordmarkRef}
-            className="font-display select-none text-center font-black uppercase leading-[0.94] tracking-[-0.02em] text-[#0a0a0a] will-change-transform"
+            className="font-display select-none text-center font-black uppercase leading-[0.94] tracking-[-0.02em] text-[#09090b]"
             style={{
               fontSize: "clamp(3.9rem, 18.2vw, 15.5rem)",
             }}

@@ -26,8 +26,8 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
     };
   }, []);
 
-  const textClass = darkMode ? "text-[#f2f1ec]" : "text-[#0c0c0c]";
-  const subtleClass = darkMode ? "text-[#f2f1ec]/65 hover:text-[#f2f1ec]" : "text-[#0c0c0c]/65 hover:text-[#0c0c0c]";
+  const textClass = darkMode ? "text-white" : "text-[#09090b]";
+  const subtleClass = darkMode ? "text-white/80 hover:text-white" : "text-[#09090b]/78 hover:text-[#09090b]";
 
   return (
     <header

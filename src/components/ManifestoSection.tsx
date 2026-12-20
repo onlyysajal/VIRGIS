@@ -4,15 +4,15 @@ export default function ManifestoSection() {
   return (
     <section
       id="about"
-      className="relative w-full bg-[#f0efec] px-5 py-28 sm:px-10 sm:py-40 text-[#0c0c0c]"
+      className="relative w-full bg-[#f6f6f3] px-5 py-28 sm:px-10 sm:py-40 text-[#09090b]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 flex items-center justify-between border-b border-[#0c0c0c]/12 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#0c0c0c]/55">
+        <div className="mb-10 flex items-center justify-between border-b border-[#09090b]/16 pb-4 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#09090b]/72">
           <span>VIRGIS // MANIFESTO</span>
           <span>DESIGN × ENGINEERING</span>
         </div>
 
-        <h2 className="font-sans text-[clamp(1.75rem,4.6vw,4.15rem)] font-medium uppercase leading-[1.16] tracking-[-0.025em] text-[#0a0a0a]">
+        <h2 className="font-sans text-[clamp(1.75rem,4.6vw,4.15rem)] font-semibold uppercase leading-[1.16] tracking-[-0.025em] text-[#09090b]">
           WE DESIGN &amp; SHIP{" "}
           <span className="inline-block h-[0.95em] w-[1.65em] translate-y-[0.08em] overflow-hidden align-baseline bg-[#111] shadow-sm">
             <img

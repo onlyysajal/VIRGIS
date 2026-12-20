@@ -76,11 +76,11 @@ export default function WorkTunnelSection({ projects, onSelectProject }: WorkTun
           <div className="relative z-10 flex items-center justify-between px-5 pt-20 sm:px-10">
             <div className="flex items-center gap-3">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#c8ff00]" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#f2f1ec]/70">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-white/85">
                 VIRGIS — SELECTED WORK
               </span>
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#f2f1ec]/60">
+            <div className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-white/80">
               {activeProject ? `${activeProject.index} / 0${projects.length}` : "—"}
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function WorkTunnelSection({ projects, onSelectProject }: WorkTun
             <div>
               {activeProject && (
                 <>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#f2f1ec]/55">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-white/75">
                     {activeProject.category} · {activeProject.year}
                   </p>
                   <button
@@ -108,10 +108,10 @@ export default function WorkTunnelSection({ projects, onSelectProject }: WorkTun
                     onClick={() => onSelectProject(activeProject)}
                     className="group mt-1 flex cursor-pointer items-center gap-3 text-left"
                   >
-                    <span className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#f2f1ec] transition-colors group-hover:text-[#c8ff00]">
+                    <span className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-[#c8ff00]">
                       {activeProject.title}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f2f1ec]/60 transition-transform group-hover:translate-x-1">
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/80 transition-transform group-hover:translate-x-1">
                       Open Case →
                     </span>
                   </button>

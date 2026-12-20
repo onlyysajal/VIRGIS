@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${oswald.variable} ${plexMono.variable}`}
     >
-      <body className="bg-[#f0efec] font-sans text-[#0a0a0a] antialiased selection:bg-[#0a0a0a] selection:text-[#f0efec]">
+      <body className="bg-[#f6f6f3] font-sans text-[#09090b] antialiased selection:bg-[#09090b] selection:text-[#f6f6f3]">
         {children}
       </body>
     </html>

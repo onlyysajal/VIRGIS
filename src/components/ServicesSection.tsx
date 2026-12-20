@@ -104,7 +104,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
       const p = Math.min(1, Math.max(0, -rect.top / scrollable));
 
       if (titleRef.current) {
-        titleRef.current.style.opacity = String(1 - p * 0.6);
+        titleRef.current.style.opacity = String(1 - p * 0.32);
         titleRef.current.style.transform = `translate3d(${-p * 6}%, -12%, 0)`;
       }
       if (rowRef.current) {
@@ -137,10 +137,10 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
     <section
       id="services"
       ref={trackRef}
-      className="relative h-[260vh] w-full bg-[#f0efec] text-[#0a0a0a]"
+      className="relative h-[260vh] w-full bg-[#f6f6f3] text-[#09090b]"
     >
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#f0efec]">
-        <div className="absolute left-5 right-5 top-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#0c0c0c]/55 sm:left-10 sm:right-10">
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#f6f6f3]">
+        <div className="absolute left-5 right-5 top-20 flex items-center justify-between font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#09090b]/72 sm:left-10 sm:right-10">
           <span>Capabilities</span>
           <span>01 — 0{services.length}</span>
         </div>
@@ -148,7 +148,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
         <h2
           ref={titleRef}
           aria-hidden="true"
-          className="font-display pointer-events-none select-none whitespace-nowrap px-4 sm:px-10 font-black uppercase leading-[0.86] tracking-[-0.03em] text-[#0a0a0a] will-change-transform"
+          className="font-display pointer-events-none select-none whitespace-nowrap px-4 sm:px-10 font-black uppercase leading-[0.86] tracking-[-0.03em] text-[#09090b]"
           style={{
             fontSize: "clamp(4.6rem, 18vw, 17rem)",
             transform: "translate3d(0, -12%, 0)",
@@ -165,23 +165,23 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
           {services.map((service) => (
             <article
               key={service.id}
-              className="group flex w-[280px] sm:w-[335px] shrink-0 flex-col justify-between border border-[#0a0a0a]/12 bg-[#f7f6f3] p-5 sm:p-6 shadow-[0_14px_40px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1.5 hover:border-[#0a0a0a]/35"
+              className="group flex w-[280px] sm:w-[335px] shrink-0 flex-col justify-between border border-[#09090b]/16 bg-white p-5 sm:p-6 shadow-[0_14px_40px_rgba(0,0,0,0.07)] transition-transform duration-300 hover:-translate-y-1.5 hover:border-[#09090b]/50"
             >
               <div>
-                <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#0a0a0a]/50">
+                <div className="mb-4 flex items-center justify-between font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/68">
                   <span>{service.index}</span>
                   <span>{service.tagline}</span>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-[26px] font-bold uppercase leading-[1.02] tracking-tight text-[#0a0a0a]">
+                <h3 className="font-display text-2xl sm:text-[26px] font-bold uppercase leading-[1.02] tracking-tight text-[#09090b]">
                   {service.title}
                 </h3>
 
-                <p className="mt-3 text-[13px] leading-relaxed text-[#0a0a0a]/70">
+                <p className="mt-3 text-[13px] leading-relaxed text-[#09090b]/80">
                   {service.description}
                 </p>
 
-                <div className="mt-5 overflow-hidden border border-[#0a0a0a]/10">
+                <div className="mt-5 overflow-hidden border border-[#09090b]/12">
                   <ServiceVisual theme={service.theme} />
                 </div>
 
@@ -189,7 +189,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
                   {service.deliverables.map((d) => (
                     <span
                       key={d}
-                      className="border border-[#0a0a0a]/12 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#0a0a0a]/65"
+                      className="border border-[#09090b]/16 bg-[#f6f6f3] px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-[#09090b]/80"
                     >
                       {d}
                     </span>
@@ -200,7 +200,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
               <button
                 type="button"
                 onClick={() => onBookService(service.title)}
-                className="mt-5 flex w-full cursor-pointer items-center justify-between border-t border-[#0a0a0a]/12 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]"
+                className="mt-5 flex w-full cursor-pointer items-center justify-between border-t border-[#09090b]/14 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#09090b]"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

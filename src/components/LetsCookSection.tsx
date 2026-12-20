@@ -78,9 +78,9 @@ export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps)
     <section
       id="contact"
       ref={sectionRef}
-      className="relative h-[240vh] w-full bg-[#f0efec]"
+      className="relative h-[240vh] w-full bg-[#f6f6f3]"
     >
-      <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#f0efec]">
+      <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#f6f6f3]">
         {/* Expanding Three.js Monochrome Chess Diorama */}
         <div
           ref={frameRef}
@@ -97,22 +97,22 @@ export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps)
         >
           <span
             ref={letsRef}
-            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a] will-change-transform"
+            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#09090b] will-change-transform"
           >
             LET&apos;S
           </span>
           <span
             ref={cookRef}
-            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#0a0a0a] will-change-transform"
+            className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-black uppercase leading-none tracking-[-0.02em] text-[#09090b] will-change-transform"
           >
             COOK
           </span>
         </div>
 
-        {/* Static GPU-friendly frosted glass "GET IN TOUCH" overlay fading cleanly via opacity */}
+        {/* Crisp low-blur dark editorial veil so typography pops cleanly and chess scene stays clear */}
         <div
           ref={overlayRef}
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-[#0b0b0c]/58 px-6 py-24 backdrop-blur-xl sm:px-14 text-[#f7f6f2] will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-gradient-to-tr from-[#070709]/88 via-[#070709]/70 to-[#070709]/48 px-6 py-24 backdrop-blur-[4px] sm:px-14 text-white will-change-[opacity]"
           style={{ opacity: 0 }}
         >
           <div className="my-auto max-w-2xl">

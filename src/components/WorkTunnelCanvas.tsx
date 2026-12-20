@@ -48,25 +48,27 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying float vDepth;
 
   void main() {
-    // Subtle RGB chromatic split proportional to scroll speed & hover
-    float shift = clamp(abs(uScrollVelocity) * 0.008 + uHover * 0.0025, 0.0, 0.015);
-    float r = texture2D(uTexture, vUv + vec2(shift, 0.0)).r;
-    float g = texture2D(uTexture, vUv).g;
-    float b = texture2D(uTexture, vUv - vec2(shift, 0.0)).b;
+    // Razor-sharp sampling at rest/hover; tiny chromatic punch ONLY on very fast scroll
+    float vel = max(0.0, abs(uScrollVelocity) - 0.35);
+    float shift = clamp(vel * 0.004, 0.0, 0.009);
+    vec3 color;
+    if (shift > 0.0002) {
+      color = vec3(
+        texture2D(uTexture, vUv + vec2(shift, 0.0)).r,
+        texture2D(uTexture, vUv).g,
+        texture2D(uTexture, vUv - vec2(shift, 0.0)).b
+      );
+    } else {
+      color = texture2D(uTexture, vUv).rgb;
+    }
 
-    vec3 color = vec3(r, g, b);
+    // Color correction: crisp contrast S-curve + rich saturation boost (no muddy gray fog!)
+    color = clamp((color - 0.5) * 1.12 + 0.5, 0.0, 1.0);
+    float luma = dot(color, vec3(0.299, 0.587, 0.114));
+    color = mix(vec3(luma), color, 1.16);
 
-    // Subtle rounded-frame vignette
-    vec2 center = vUv - 0.5;
-    float vig = 1.0 - smoothstep(0.46, 0.72, length(center));
-    color *= mix(0.88, 1.06, vig);
-
-    // Highlight on hover
-    color *= mix(uDim, 1.08, uHover);
-
-    // Slight depth fog into obsidian black
-    float fog = smoothstep(14.0, 4.5, vDepth);
-    color = mix(vec3(0.02, 0.02, 0.02), color, clamp(fog, 0.25, 1.0));
+    // Gentle hover brightening & clean card dimming on far side cards
+    color *= mix(uDim, 1.06, uHover);
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -104,9 +106,11 @@ export default function WorkTunnelCanvas({
       return;
     }
 
-    const maxDpr = width < 768 ? 1.3 : 1.7;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    // Native HiDPI resolution (up to 2x) + max anisotropy so card typography is crystal sharp
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
@@ -115,7 +119,6 @@ export default function WorkTunnelCanvas({
     const spacing = cardWidth * 1.18;
     const totalWidth = projects.length * spacing;
 
-    // Lean curved plane tessellation (smooth bend with 60% fewer vertices)
     const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight, 20, 10);
     const textures: THREE.CanvasTexture[] = [];
     const materials: THREE.ShaderMaterial[] = [];
@@ -123,6 +126,9 @@ export default function WorkTunnelCanvas({
 
     projects.forEach((project, idx) => {
       const tex = createProjectTexture(project);
+      tex.anisotropy = maxAniso;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
       textures.push(tex);
 
       const mat = new THREE.ShaderMaterial({
@@ -264,7 +270,7 @@ export default function WorkTunnelCanvas({
         mesh.rotation.y = THREE.MathUtils.clamp(-baseX * 0.085, -0.48, 0.48);
 
         const distFromCenter = Math.abs(baseX) / spacing;
-        const targetDim = THREE.MathUtils.clamp(1.0 - distFromCenter * 0.28, 0.42, 1.0);
+        const targetDim = THREE.MathUtils.clamp(1.0 - distFromCenter * 0.22, 0.58, 1.0);
 
         const mat = materials[idx];
         mat.uniforms.uTime.value = t;

@@ -30,48 +30,49 @@ export default function HeroSculpture3D() {
       return;
     }
 
-    const maxDpr = width < 768 ? 1.35 : 1.75;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    // Render razor-sharp at native DPR (up to 2x) for crystal-clear metallic edges
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.28;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
-    // Refined monochrome studio lighting so the metallic sculpture shows rich sculptural depth
-    scene.add(new THREE.AmbientLight("#f5f5f2", 0.95));
+    // High-contrast gallery studio lighting for crisp obsidian & polished silver separation
+    scene.add(new THREE.AmbientLight("#ffffff", 0.72));
 
-    const keyLight = new THREE.DirectionalLight("#ffffff", 3.1);
-    keyLight.position.set(4, 5, 5);
+    const keyLight = new THREE.DirectionalLight("#ffffff", 4.2);
+    keyLight.position.set(4.5, 5.5, 5.2);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight("#d8d7d2", 2.2);
-    rimLight.position.set(-4.5, 2.5, -2.5);
+    const rimLight = new THREE.DirectionalLight("#e4e8f0", 3.0);
+    rimLight.position.set(-5, 2.8, -2);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight("#a8a7a2", 1.2);
-    fillLight.position.set(0, -4, 3);
+    const fillLight = new THREE.DirectionalLight("#b8bcc4", 1.5);
+    fillLight.position.set(0, -4.5, 3.2);
     scene.add(fillLight);
 
     const group = new THREE.Group();
     scene.add(group);
 
-    // Lightweight yet super crisp obsidian & brushed graphite geometry
-    const knotSegments = width < 768 ? 96 : 128;
-    const coreGeo = new THREE.TorusKnotGeometry(0.92, 0.28, knotSegments, 22, 2, 3);
+    // Crisp satin-anodized obsidian & mirror chrome contrast
+    const knotSegments = width < 768 ? 112 : 148;
+    const coreGeo = new THREE.TorusKnotGeometry(0.92, 0.28, knotSegments, 24, 2, 3);
     const graphiteMat = new THREE.MeshStandardMaterial({
-      color: "#1c1c1e",
-      roughness: 0.22,
-      metalness: 0.85,
+      color: "#121316",
+      roughness: 0.16,
+      metalness: 0.88,
     });
     const coreMesh = new THREE.Mesh(coreGeo, graphiteMat);
     group.add(coreMesh);
 
     const chromeMat = new THREE.MeshStandardMaterial({
-      color: "#e8e7e3",
-      roughness: 0.1,
-      metalness: 0.95,
+      color: "#f4f5f7",
+      roughness: 0.06,
+      metalness: 0.98,
     });
 
     const ringGeo1 = new THREE.TorusGeometry(1.52, 0.028, 16, 84);

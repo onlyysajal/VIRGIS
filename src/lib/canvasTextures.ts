@@ -277,22 +277,31 @@ function drawThemeArt(ctx: CanvasRenderingContext2D, w: number, h: number, proje
 }
 
 export function createProjectTexture(project: ProjectItem): THREE.CanvasTexture {
-  const w = 1024;
-  const h = 640;
+  const scale = 1.5; // 1536 x 960 razor-sharp HiDPI poster buffer
+  const logicalW = 1024;
+  const logicalH = 640;
+  const w = logicalW * scale;
+  const h = logicalH * scale;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
-  drawThemeArt(ctx, w, h, project);
-  drawPosterBase(ctx, w, h, project);
+  ctx.save();
+  ctx.scale(scale, scale);
+  drawThemeArt(ctx, logicalW, logicalH, project);
+  drawPosterBase(ctx, logicalW, logicalH, project);
+  ctx.restore();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.anisotropy = 8;
+  texture.generateMipmaps = true;
   texture.needsUpdate = true;
 
-  // If project ships a bespoke generated image, composite it into the canvas texture once loaded
+  // Composite generated photography at full native HiDPI resolution
   if (project.image) {
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -311,14 +320,16 @@ export function createProjectTexture(project: ProjectItem): THREE.CanvasTexture 
         sy = (img.height - sh) / 2;
       }
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-      // Slight editorial contrast vignette
       const vig = ctx.createLinearGradient(0, 0, 0, h);
-      vig.addColorStop(0, "rgba(0,0,0,0.45)");
-      vig.addColorStop(0.4, "rgba(0,0,0,0.08)");
-      vig.addColorStop(1, "rgba(0,0,0,0.68)");
+      vig.addColorStop(0, "rgba(0,0,0,0.42)");
+      vig.addColorStop(0.45, "rgba(0,0,0,0.04)");
+      vig.addColorStop(1, "rgba(0,0,0,0.72)");
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
-      drawPosterBase(ctx, w, h, project);
+      ctx.save();
+      ctx.scale(scale, scale);
+      drawPosterBase(ctx, logicalW, logicalH, project);
+      ctx.restore();
       texture.needsUpdate = true;
     };
     img.src = project.image;

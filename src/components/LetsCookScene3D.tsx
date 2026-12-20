@@ -14,8 +14,8 @@ export default function LetsCookScene3D() {
     const height = container.clientHeight || 400;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#e3e2dd");
-    scene.fog = new THREE.Fog("#e3e2dd", 10, 22);
+    // Crisp bright porcelain studio backdrop with ZERO hazy fog
+    scene.background = new THREE.Color("#ecece7");
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
     camera.position.set(0, 1.9, 6.4);
@@ -28,23 +28,23 @@ export default function LetsCookScene3D() {
       return;
     }
 
-    const maxDpr = width < 768 ? 1.25 : 1.65;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.BasicShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.14;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
-    // Soft editorial cyclorama lighting
-    scene.add(new THREE.AmbientLight("#f5f4f0", 0.78));
+    // High-clarity editorial studio lighting
+    scene.add(new THREE.AmbientLight("#ffffff", 0.65));
 
-    const key = new THREE.DirectionalLight("#ffffff", 2.4);
+    const key = new THREE.DirectionalLight("#ffffff", 2.9);
     key.position.set(4.5, 6.8, 3.8);
     key.castShadow = true;
-    key.shadow.mapSize.set(512, 512);
+    key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 20;
     key.shadow.camera.left = -4.5;
@@ -53,20 +53,20 @@ export default function LetsCookScene3D() {
     key.shadow.camera.bottom = -4.5;
     scene.add(key);
 
-    const fill = new THREE.DirectionalLight("#d6d5cf", 0.9);
+    const fill = new THREE.DirectionalLight("#dce2eb", 1.1);
     fill.position.set(-4, 2.5, -2);
     scene.add(fill);
 
-    // Studio floor catching shadows
-    const floorMat = new THREE.MeshStandardMaterial({ color: "#e3e2dd", roughness: 0.92, metalness: 0.0 });
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 32), floorMat);
+    // Clean studio floor
+    const floorMat = new THREE.MeshStandardMaterial({ color: "#ecece7", roughness: 0.9, metalness: 0.0 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const darkMat = new THREE.MeshStandardMaterial({ color: "#141414", roughness: 0.28, metalness: 0.35 });
-    const lightMat = new THREE.MeshStandardMaterial({ color: "#f6f5f1", roughness: 0.22, metalness: 0.08 });
-    const tableMat = new THREE.MeshStandardMaterial({ color: "#f2f1ec", roughness: 0.5, metalness: 0.04 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: "#0c0d10", roughness: 0.2, metalness: 0.48 });
+    const lightMat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.16, metalness: 0.08 });
+    const tableMat = new THREE.MeshStandardMaterial({ color: "#f8f8f5", roughness: 0.42, metalness: 0.05 });
 
     const stage = new THREE.Group();
     scene.add(stage);
