@@ -74,7 +74,11 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
         onBookService={(serviceTitle) => handleOpenContact(serviceTitle)}
       />
       <LetsCookSection onOpenContact={() => handleOpenContact()} />
-      <FooterSection services={services} onOpenContact={() => handleOpenContact()} />
+      <FooterSection
+        services={services}
+        projects={projects}
+        onOpenContact={() => handleOpenContact()}
+      />
 
       <ProjectModal
         project={selectedProject}

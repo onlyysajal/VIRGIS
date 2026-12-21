@@ -1,0 +1,95 @@
+import type { ServiceItem } from "@/lib/types";
+import { SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+
+interface JsonLdProps {
+  services: ServiceItem[];
+}
+
+export default function JsonLd({ services }: JsonLdProps) {
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    alternateName: ["VIRGIS Studio", "Virgis", "VIRGIS Web Design"],
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/virgis-logo.jpg`,
+      width: 1254,
+      height: 1254,
+    },
+    image: `${SITE_URL}/images/virgis-logo.jpg`,
+    description: SITE_DESCRIPTION,
+    email: SITE_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE_EMAIL,
+      contactType: "sales",
+      availableLanguage: "English",
+    },
+    knowsAbout: [
+      "Web Design",
+      "UI/UX Design",
+      "Three.js",
+      "WebGL 3D Development",
+      "Next.js",
+      "Node.js",
+      "Full-Stack Development",
+      "Brand Systems",
+    ],
+  };
+
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    alternateName: "VIRGIS Studio",
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en-US",
+  };
+
+  const professionalService = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#service`,
+    name: `${SITE_NAME} — Web Design & Development Studio`,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/virgis-logo.jpg`,
+    description: SITE_DESCRIPTION,
+    areaServed: "Worldwide",
+    email: SITE_EMAIL,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "VIRGIS Studio Services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalService) }}
+      />
+    </>
+  );
+}

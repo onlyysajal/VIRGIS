@@ -144,9 +144,12 @@ export default function ProjectModal({ project, onClose, onStartSimilar }: Proje
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-              Ready to build something this sharp?
-            </span>
+            <a
+              href={`/projects/${project.slug}`}
+              className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/75 underline underline-offset-4 transition hover:text-[#c8ff00]"
+            >
+              Open Full Case Page →
+            </a>
             <button
               type="button"
               onClick={() => onStartSimilar(project)}

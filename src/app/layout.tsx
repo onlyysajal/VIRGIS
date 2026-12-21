@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Oswald, IBM_Plex_Mono } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { getServices } from "@/lib/store";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,10 +25,53 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+  colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "VIRGIS — Web Design, Three.js & Full-Stack Studio",
-  description:
-    "Avant-garde web designing company crafting interactive 3D WebGL experiences, Next.js applications, and scalable Node.js platforms.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "VIRGIS",
+    "VIRGIS Studio",
+    "VIRGIS web design",
+    "web design company",
+    "web development studio",
+    "Three.js studio",
+    "WebGL 3D websites",
+    "Next.js agency",
+    "Node.js development",
+    "UI UX design agency",
+    "interactive portfolio website",
+    "creative engineering studio",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png", sizes: "64x64" },
@@ -35,29 +81,46 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "VIRGIS — Web Design, Three.js & Full-Stack Studio",
-    description:
-      "Web design & development studio crafting interactive 3D WebGL experiences, Next.js apps, and scalable Node.js platforms.",
-    images: [{ url: "/images/virgis-logo.jpg", width: 1254, height: 1254, alt: "VIRGIS Logo" }],
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/virgis-logo.jpg",
+        width: 1254,
+        height: 1254,
+        alt: "VIRGIS — Web Design & Development Studio Logo",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: "VIRGIS — Web Design & Development Studio",
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/images/virgis-logo.jpg"],
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const services = await getServices();
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${oswald.variable} ${plexMono.variable}`}
     >
       <body className="bg-[#f6f6f3] font-sans text-[#09090b] antialiased selection:bg-[#09090b] selection:text-[#f6f6f3]">
+        <JsonLd services={services} />
         {children}
       </body>
     </html>

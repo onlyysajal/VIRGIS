@@ -1,13 +1,18 @@
 "use client";
 
-import type { ServiceItem } from "@/lib/types";
+import type { ProjectItem, ServiceItem } from "@/lib/types";
 
 interface FooterSectionProps {
   services: ServiceItem[];
+  projects?: ProjectItem[];
   onOpenContact: () => void;
 }
 
-export default function FooterSection({ services, onOpenContact }: FooterSectionProps) {
+export default function FooterSection({
+  services,
+  projects = [],
+  onOpenContact,
+}: FooterSectionProps) {
   return (
     <footer className="relative overflow-hidden bg-[#f6f6f3] px-5 pt-24 pb-0 text-[#09090b] sm:px-10">
       <div className="mx-auto max-w-6xl">
@@ -64,6 +69,16 @@ export default function FooterSection({ services, onOpenContact }: FooterSection
                   Services
                 </a>
               </li>
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a
+                    href={`/projects/${p.slug}`}
+                    className="transition-colors hover:text-[#0a0a0a]"
+                  >
+                    Case: {p.title}
+                  </a>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
