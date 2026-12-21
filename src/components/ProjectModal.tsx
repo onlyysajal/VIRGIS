@@ -16,10 +16,14 @@ export default function ProjectModal({ project, onClose, onStartSimilar }: Proje
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
       window.removeEventListener("keydown", onKey);
     };
   }, [project, onClose]);
@@ -28,15 +32,19 @@ export default function ProjectModal({ project, onClose, onStartSimilar }: Proje
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-8"
+      data-lenis-prevent
+      className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-black/80 p-4 backdrop-blur-md overscroll-none sm:p-8"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} case study`}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-white/15 bg-[#0b0b0d] text-[#f2f1ec] shadow-2xl"
+        data-lenis-prevent
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto overscroll-contain border border-white/15 bg-[#0b0b0d] text-[#f2f1ec] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+        onTouchMove={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0b0b0d]/90 px-6 py-4 backdrop-blur">

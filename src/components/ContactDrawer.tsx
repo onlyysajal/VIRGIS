@@ -55,10 +55,14 @@ export default function ContactDrawer({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
       window.removeEventListener("keydown", onKey);
     };
   }, [open, onClose]);
@@ -103,15 +107,19 @@ export default function ContactDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex justify-end bg-black/65 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-[90] flex justify-end overflow-hidden bg-black/65 backdrop-blur-sm overscroll-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Start a project with VIRGIS"
     >
       <div
-        className="flex h-full w-full max-w-lg flex-col overflow-y-auto bg-[#f6f6f3] p-6 sm:p-10 text-[#09090b] shadow-2xl"
+        data-lenis-prevent
+        className="flex h-full w-full max-w-lg flex-col overflow-y-auto overscroll-contain bg-[#f6f6f3] p-5 sm:p-8 text-[#09090b] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+        onTouchMove={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between border-b border-[#09090b]/14 pb-5">
           <div>
@@ -165,7 +173,7 @@ export default function ContactDrawer({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-7 flex flex-1 flex-col gap-5">
+          <form onSubmit={handleSubmit} className="mt-5 flex flex-1 flex-col gap-3.5">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#09090b]/65">
@@ -252,11 +260,11 @@ export default function ContactDrawer({
               </span>
               <textarea
                 required
-                rows={4}
+                rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us what you're building, target launch date, and goals…"
-                className="mt-1.5 w-full resize-none border border-[#09090b]/20 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#09090b]"
+                className="mt-1.5 w-full resize-none border border-[#09090b]/20 bg-white px-3.5 py-2 text-sm outline-none transition focus:border-[#09090b]"
               />
             </label>
 

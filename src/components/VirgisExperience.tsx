@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import type { ProjectItem, ServiceItem } from "@/lib/types";
 import EyePreloader from "./EyePreloader";
@@ -27,6 +27,7 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
   const [contactService, setContactService] = useState<string | undefined>(undefined);
   const [contactBudget, setContactBudget] = useState<string | undefined>(undefined);
   const [introDone, setIntroDone] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth inertial scrolling on desktop only; mobile keeps native touch inertia
   useEffect(() => {
@@ -41,6 +42,7 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
       wheelMultiplier: 0.95,
       syncTouch: false,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -52,8 +54,20 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Freeze background Lenis scrolling whenever drawer or modal is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (contactOpen || Boolean(selectedProject)) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [contactOpen, selectedProject]);
 
   const handleOpenContact = useCallback((service?: string, budget?: string) => {
     setContactService(service);
