@@ -81,14 +81,23 @@ async function sendWebhook(payload: {
   const isDiscord = url.includes("discord.com/api/webhooks");
   const body = isDiscord
     ? {
-        content: [
-          `🚨 **New ${SITE_NAME} Client Lead** (\`${payload.id}\`)`,
-          `**Name:** ${payload.name} (${payload.email})`,
-          `**Company:** ${payload.company || "—"}`,
-          `**Package/Service:** ${payload.service}`,
-          `**Budget:** ${payload.budget}`,
-          `**Brief:** ${payload.message}`,
-        ].join("\n"),
+        content: `🚨 **New ${SITE_NAME} Client Lead** — \`${payload.id}\``,
+        embeds: [
+          {
+            title: `${payload.service} (${payload.budget})`,
+            color: 0xc8ff00,
+            fields: [
+              { name: "Name", value: payload.name, inline: true },
+              { name: "Email", value: payload.email, inline: true },
+              { name: "Company", value: payload.company || "—", inline: true },
+              { name: "Package / Service", value: payload.service, inline: true },
+              { name: "Budget", value: payload.budget, inline: true },
+              { name: "Project Brief", value: payload.message.slice(0, 1024), inline: false },
+            ],
+            footer: { text: `${SITE_NAME} Lead Intake • Ref ${payload.id}` },
+            timestamp: new Date().toISOString(),
+          },
+        ],
       }
     : {
         text: `New ${SITE_NAME} Lead [${payload.id}]: ${payload.name} <${payload.email}> | ${payload.service} | ${payload.budget}\n${payload.message}`,
