@@ -109,7 +109,7 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
           setSelectedProject(null);
           handleOpenContact(
             proj.category.includes("3D") ? "Three.js & WebGL 3D" : "Web Design & UI/UX",
-            "$2.5k – $5k"
+            "₹8k – ₹20k"
           );
         }}
       />

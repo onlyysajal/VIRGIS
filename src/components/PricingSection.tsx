@@ -11,18 +11,26 @@ const PLANS = [
     id: "launch",
     index: "01",
     name: "Launch Site",
-    price: "$990",
-    cadence: "starting · 7 days",
-    description: "A high-converting Next.js landing page built to turn visitors into booked calls fast.",
+    price: "₹4,999",
+    cadence: "one-time · 5–7 days",
+    domainNote: "Free SSL & hosting setup · .in / .com domain add-on at actual cost (~₹600–₹999/yr)",
+    description:
+      "Affordable, high-converting starter website for local businesses, creators, and new brands ready to go online fast.",
     featured: false,
     serviceValue: "Web Design & UI/UX",
-    budgetValue: "$1k – $2.5k",
+    budgetValue: "₹4k – ₹8k",
+    stats: [
+      { label: "Delivery", value: "5–7 Days" },
+      { label: "Pages", value: "1–3" },
+      { label: "Speed", value: "95+ Score" },
+      { label: "Revisions", value: "2 Rounds" },
+    ],
     features: [
-      "Custom editorial design & copy layout",
-      "Responsive mobile-first Next.js build",
-      "Smooth scroll choreography & motion",
-      "Technical SEO, sitemap & Schema.org",
-      "Lead capture form + analytics ready",
+      "Custom mobile-first Next.js design",
+      "Clean animations & modern typography",
+      "SEO basics, sitemap & Google indexing setup",
+      "Contact / booking form with Discord alerts",
+      "Free Vercel hosting & HTTPS certificate",
     ],
     cta: "Book Launch Site",
   },
@@ -31,19 +39,27 @@ const PLANS = [
     index: "02",
     name: "3D Flagship",
     badge: "Most Popular",
-    price: "$2,400",
-    cadence: "starting · 2–3 weeks",
-    description: "Our signature VIRGIS experience — interactive Three.js 3D scenes that make brands unforgettable.",
+    price: "₹14,999",
+    cadence: "one-time · 10–14 days",
+    domainNote: "Includes 1st-year .in / .com domain FREE (up to ₹1,000) + SSL & hosting setup",
+    description:
+      "Our signature VIRGIS experience — interactive Three.js 3D scenes, smooth scroll storytelling, and full SEO to outshine competitors.",
     featured: true,
     serviceValue: "Three.js & WebGL 3D",
-    budgetValue: "$2.5k – $5k",
+    budgetValue: "₹8k – ₹20k",
+    stats: [
+      { label: "Delivery", value: "10–14 Days" },
+      { label: "Pages", value: "Up to 6" },
+      { label: "Motion", value: "60 FPS 3D" },
+      { label: "Revisions", value: "3 Rounds" },
+    ],
     features: [
       "Everything in Launch Site",
-      "Custom Three.js / WebGL 3D centerpiece",
-      "Scroll-driven shader gallery & modals",
-      "Multi-page SEO case study architecture",
-      "60 FPS desktop + mobile performance tuning",
-      "14 days priority launch support",
+      "FREE 1st-year custom domain (.in / .com)",
+      "Custom Three.js / WebGL 3D hero & shaders",
+      "Case-study pages & Schema.org rich SEO",
+      "Device-optimized 60 FPS performance",
+      "14 days priority post-launch support",
     ],
     cta: "Book 3D Flagship",
   },
@@ -51,18 +67,26 @@ const PLANS = [
     id: "fullstack",
     index: "03",
     name: "Full-Stack App",
-    price: "$4,800+",
-    cadence: "custom · 4–6 weeks",
-    description: "Production Next.js + Node.js web apps, SaaS platforms, dashboards, and custom APIs.",
+    price: "₹29,999+",
+    cadence: "custom · 3–5 weeks",
+    domainNote: "Includes 1st-year .com / .in domain FREE + cloud deployment & API setup",
+    description:
+      "Complete Next.js + Node.js web apps with databases, logins, admin dashboards, payments, and scalable cloud APIs.",
     featured: false,
     serviceValue: "Full-Stack Next.js & Node.js",
-    budgetValue: "$5k – $15k+",
+    budgetValue: "₹20k – ₹40k",
+    stats: [
+      { label: "Delivery", value: "3–5 Weeks" },
+      { label: "Pages", value: "Unlimited" },
+      { label: "Uptime", value: "99.9% Ready" },
+      { label: "Revisions", value: "5 Rounds" },
+    ],
     features: [
-      "Next.js App Router + Node.js backend API",
-      "Database schema, auth & role dashboards",
-      "Stripe payments & third-party integrations",
-      "Automated CI/CD & cloud deployment",
-      "30 days post-launch engineering SLA",
+      "Everything in 3D Flagship",
+      "FREE 1st-year custom domain (.com / .in)",
+      "Node.js REST API, auth & database schema",
+      "Admin dashboard & payment integration (Razorpay / Stripe)",
+      "30 days post-launch engineering support",
     ],
     cta: "Request Custom Quote",
   },
@@ -78,7 +102,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
         <div className="flex flex-col justify-between gap-6 border-b border-[#09090b]/14 pb-8 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#09090b]/70">
-              Transparent Investment
+              Transparent INR Pricing
             </p>
             <h2 className="mt-2 font-display text-[clamp(3rem,7.5vw,5.8rem)] font-black uppercase leading-[0.88] tracking-[-0.025em] text-[#09090b]">
               PACKAGES
@@ -91,7 +115,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               2 client slots open this month
             </span>
             <p className="max-w-sm text-left text-xs text-[#09090b]/70 md:text-right">
-              Fixed scope, full source code ownership, and zero surprise invoices.
+              Pocket-friendly packages in ₹ with custom domain support &amp; 100% source code ownership.
             </p>
           </div>
         </div>
@@ -100,7 +124,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
           {PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`relative flex flex-col justify-between border p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1.5 ${
+              className={`relative flex flex-col justify-between border p-6 sm:p-7 transition-transform duration-300 hover:-translate-y-1.5 ${
                 plan.featured
                   ? "border-[#09090b] bg-[#09090b] text-white shadow-[0_24px_70px_rgba(0,0,0,0.22)]"
                   : "border-[#09090b]/16 bg-white text-[#09090b] shadow-[0_12px_36px_rgba(0,0,0,0.05)]"
@@ -122,18 +146,26 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   )}
                 </div>
 
-                <div className="mt-6 flex items-baseline gap-2.5">
+                <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
                   <span className="font-display text-5xl font-black tracking-tight">
                     {plan.price}
                   </span>
                   <span
                     className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
-                      plan.featured ? "text-white/60" : "text-[#09090b]/55"
+                      plan.featured ? "text-white/65" : "text-[#09090b]/60"
                     }`}
                   >
                     {plan.cadence}
                   </span>
                 </div>
+
+                <p
+                  className={`mt-2 font-mono text-[10px] leading-snug ${
+                    plan.featured ? "text-[#c8ff00]/90" : "text-[#09090b]/65"
+                  }`}
+                >
+                  {plan.domainNote}
+                </p>
 
                 <p
                   className={`mt-4 text-sm leading-relaxed ${
@@ -143,7 +175,35 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   {plan.description}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 border-t pt-6 text-[13px] leading-snug border-current/12">
+                {/* Pack stats grid */}
+                <div
+                  className={`mt-5 grid grid-cols-2 gap-2 border p-2.5 ${
+                    plan.featured
+                      ? "border-white/15 bg-white/[0.04]"
+                      : "border-[#09090b]/12 bg-[#f6f6f3]"
+                  }`}
+                >
+                  {plan.stats.map((st) => (
+                    <div key={st.label} className="px-1.5 py-1">
+                      <div
+                        className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                          plan.featured ? "text-white/55" : "text-[#09090b]/55"
+                        }`}
+                      >
+                        {st.label}
+                      </div>
+                      <div
+                        className={`mt-0.5 font-mono text-xs font-semibold ${
+                          plan.featured ? "text-white" : "text-[#09090b]"
+                        }`}
+                      >
+                        {st.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <ul className="mt-5 space-y-2.5 border-t pt-5 text-[13px] leading-snug border-current/12">
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <Check
@@ -162,7 +222,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               <button
                 type="button"
                 onClick={() => onSelectPlan(plan.serviceValue, plan.budgetValue)}
-                className={`mt-8 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
+                className={`mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
                   plan.featured
                     ? "bg-[#c8ff00] text-[#09090b] hover:bg-white"
                     : "bg-[#09090b] text-white hover:bg-[#27272a]"
@@ -175,24 +235,28 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
           ))}
         </div>
 
-        {/* Monthly care retainer bar */}
+        {/* Monthly care & domain renewal bar */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border border-[#09090b]/14 bg-white px-6 py-5 sm:flex-row sm:items-center">
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#09090b]/60">
-              Optional Monthly Retainer
+              Optional Monthly Care Plan
             </p>
             <p className="mt-1 text-sm font-medium text-[#09090b]">
-              Care &amp; Growth Plan — <span className="font-bold">$350/mo</span> · Hosting checks, updates, SEO tweaks &amp; priority edits within 24h.
+              Care &amp; Growth Retainer — <span className="font-bold">₹1,499/mo</span> · Content edits, speed checks, SEO tweaks, uptime &amp; domain renewal reminders.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onSelectPlan("Care & Growth Retainer", "$1k – $2.5k")}
+            onClick={() => onSelectPlan("Care & Growth Retainer", "₹4k – ₹8k")}
             className="shrink-0 cursor-pointer rounded-full border border-[#09090b]/25 px-5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#09090b] transition hover:bg-[#09090b] hover:text-white"
           >
-            Add Retainer →
+            Add Care Plan →
           </button>
         </div>
+
+        <p className="mt-4 text-center font-mono text-[10px] tracking-[0.08em] text-[#09090b]/55">
+          * 50% advance to start, 50% before final handover. Domain renewals after year 1 are billed directly at registrar cost.
+        </p>
       </div>
     </section>
   );

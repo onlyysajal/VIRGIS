@@ -47,9 +47,10 @@ Your `/api/inquiries` backend automatically supports **instant phone/email notif
 > Live showcase: **https://virzis.vercel.app**
 >
 > What I ship:
-> - **Launch Site ($990 / 7 days):** High-converting landing page + SEO + lead capture
-> - **3D Flagship ($2,400 / 2–3 weeks):** Interactive Three.js scenes + scroll choreography
-> - **Full-Stack Web App ($4,800+):** Next.js + Node.js APIs, auth, dashboards, payments
+> - **Launch Site (₹4,999 / 5–7 days):** 1–3 page high-converting landing page + SEO + lead alerts
+> - **3D Flagship (₹14,999 / 10–14 days):** Free 1st-year domain + interactive Three.js 3D + full SEO
+> - **Full-Stack Web App (₹29,999+):** Free 1st-year domain + Next.js/Node.js APIs, auth, dashboards, Razorpay/Stripe
+> - **Care Plan (₹1,499/mo):** Edits, uptime, SEO tweaks & renewal reminders
 >
 > Message me with your site link and goal — I'll reply with a concrete plan within 24 hours.
 

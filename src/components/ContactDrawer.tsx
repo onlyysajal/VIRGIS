@@ -19,7 +19,7 @@ const SERVICE_OPTIONS = [
   "Care & Growth Retainer",
 ];
 
-const BUDGET_OPTIONS = ["$1k – $2.5k", "$2.5k – $5k", "$5k – $15k+", "Custom"];
+const BUDGET_OPTIONS = ["₹4k – ₹8k", "₹8k – ₹20k", "₹20k – ₹40k", "₹40k+"];
 
 export default function ContactDrawer({
   open,

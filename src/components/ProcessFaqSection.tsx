@@ -29,23 +29,23 @@ const PROCESS_STEPS = [
 export const FAQ_ITEMS = [
   {
     q: "How quickly can VIRGIS launch my website?",
-    a: "Launch Sites ship in about 7 days. Signature 3D Flagship builds typically take 2–3 weeks, and custom full-stack web apps run 4–6 weeks depending on scope.",
+    a: "Launch Sites ship in 5–7 days. Signature 3D Flagship builds take 10–14 days, and custom full-stack web apps run 3–5 weeks depending on scope.",
+  },
+  {
+    q: "Is a custom domain (.in / .com) included?",
+    a: "Yes — both the 3D Flagship (₹14,999) and Full-Stack App (₹29,999+) packages include a FREE 1st-year .in or .com domain (up to ₹1,000) plus free SSL & hosting setup. On the Launch Site (₹4,999), you can connect an existing domain for free or add a new one at actual registrar cost (~₹600–₹999/yr).",
   },
   {
     q: "Do I own the full source code and domain?",
-    a: "Yes — 100%. Once complete, the GitHub repository, code, assets, and deployment belong completely to you with zero vendor lock-in.",
+    a: "Yes — 100%. Once complete, the GitHub repository, code, assets, and domain belong completely to you with zero vendor lock-in.",
   },
   {
     q: "Will a 3D Three.js website be slow on phones?",
     a: "No. Every WebGL scene automatically pauses off-screen, adapts pixel ratios and geometry per device, and uses GPU-composited animations so scrolling stays fast everywhere.",
   },
   {
-    q: "Do you work with international clients?",
-    a: "Yes. VIRGIS works remotely worldwide with async updates, clear milestones, and fast 24-hour responses.",
-  },
-  {
     q: "How do payments work?",
-    a: "Typically 50% upfront to reserve your build slot and 50% upon launch approval. Monthly retainers are billed simply on a cancel-anytime basis.",
+    a: "50% upfront via UPI, bank transfer, Razorpay, or Stripe to reserve your slot, and 50% on final approval right before handover. Monthly Care Plans (₹1,499/mo) are cancel-anytime.",
   },
 ];
 

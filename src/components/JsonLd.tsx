@@ -85,7 +85,15 @@ export default function JsonLd({ services }: JsonLdProps) {
         name: "How quickly can VIRGIS launch my website?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Launch Sites ship in about 7 days. Signature 3D Flagship builds typically take 2–3 weeks, and custom full-stack web apps run 4–6 weeks depending on scope.",
+          text: "Launch Sites (₹4,999) ship in 5–7 days. Signature 3D Flagship builds (₹14,999) take 10–14 days, and custom full-stack web apps (₹29,999+) run 3–5 weeks depending on scope.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is a custom domain included in VIRGIS packages?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Both the 3D Flagship (₹14,999) and Full-Stack App (₹29,999+) packages include a free 1st-year .in or .com domain (up to ₹1,000) plus free SSL and hosting setup.",
         },
       },
       {

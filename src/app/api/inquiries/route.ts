@@ -144,7 +144,7 @@ export async function POST(request: Request) {
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const company = typeof body.company === "string" ? body.company.trim() : "";
     const service = typeof body.service === "string" ? body.service.trim() : "Web Design & UI/UX";
-    const budget = typeof body.budget === "string" ? body.budget.trim() : "$2,400+";
+    const budget = typeof body.budget === "string" ? body.budget.trim() : "₹8k – ₹20k";
     const message = typeof body.message === "string" ? body.message.trim() : "";
 
     if (name.length < 2 || name.length > 100) {
