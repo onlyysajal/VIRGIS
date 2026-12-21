@@ -1,12 +1,31 @@
 "use client";
 
-import { ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, X } from "lucide-react";
+import PlanVideoPreview, { type PlanVideoVariant } from "./PlanVideoPreview";
 
 interface PricingSectionProps {
   onSelectPlan: (service: string, budget: string) => void;
 }
 
-const PLANS = [
+interface PlanDef {
+  id: PlanVideoVariant;
+  index: string;
+  name: string;
+  badge?: string;
+  price: string;
+  cadence: string;
+  domainNote: string;
+  description: string;
+  featured: boolean;
+  serviceValue: string;
+  budgetValue: string;
+  stats: { label: string; value: string }[];
+  features: string[];
+  cta: string;
+}
+
+const PLANS: PlanDef[] = [
   {
     id: "launch",
     index: "01",
@@ -93,6 +112,25 @@ const PLANS = [
 ];
 
 export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
+  const [expandedPlan, setExpandedPlan] = useState<PlanDef | null>(null);
+
+  useEffect(() => {
+    if (!expandedPlan) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpandedPlan(null);
+    };
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [expandedPlan]);
+
   return (
     <section
       id="pricing"
@@ -115,7 +153,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               2 client slots open this month
             </span>
             <p className="max-w-sm text-left text-xs text-[#09090b]/70 md:text-right">
-              Pocket-friendly packages in ₹ with custom domain support &amp; 100% source code ownership.
+              Watch each plan&apos;s preview reel — pocket-friendly ₹ pricing with domain support &amp; full code ownership.
             </p>
           </div>
         </div>
@@ -124,7 +162,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
           {PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`relative flex flex-col justify-between border p-6 sm:p-7 transition-transform duration-300 hover:-translate-y-1.5 ${
+              className={`relative flex flex-col justify-between border p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1.5 ${
                 plan.featured
                   ? "border-[#09090b] bg-[#09090b] text-white shadow-[0_24px_70px_rgba(0,0,0,0.22)]"
                   : "border-[#09090b]/16 bg-white text-[#09090b] shadow-[0_12px_36px_rgba(0,0,0,0.05)]"
@@ -144,6 +182,15 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       {plan.badge}
                     </span>
                   )}
+                </div>
+
+                {/* Live looping plan preview video reel */}
+                <div className="mt-4">
+                  <PlanVideoPreview
+                    variant={plan.id}
+                    featured={plan.featured}
+                    onExpand={() => setExpandedPlan(plan)}
+                  />
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
@@ -168,7 +215,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 </p>
 
                 <p
-                  className={`mt-4 text-sm leading-relaxed ${
+                  className={`mt-3 text-sm leading-relaxed ${
                     plan.featured ? "text-white/80" : "text-[#09090b]/75"
                   }`}
                 >
@@ -177,7 +224,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
                 {/* Pack stats grid */}
                 <div
-                  className={`mt-5 grid grid-cols-2 gap-2 border p-2.5 ${
+                  className={`mt-4 grid grid-cols-2 gap-2 border p-2.5 ${
                     plan.featured
                       ? "border-white/15 bg-white/[0.04]"
                       : "border-[#09090b]/12 bg-[#f6f6f3]"
@@ -203,7 +250,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   ))}
                 </div>
 
-                <ul className="mt-5 space-y-2.5 border-t pt-5 text-[13px] leading-snug border-current/12">
+                <ul className="mt-5 space-y-2 border-t pt-4 text-[13px] leading-snug border-current/12">
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <Check
@@ -222,7 +269,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               <button
                 type="button"
                 onClick={() => onSelectPlan(plan.serviceValue, plan.budgetValue)}
-                className={`mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
+                className={`mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
                   plan.featured
                     ? "bg-[#c8ff00] text-[#09090b] hover:bg-white"
                     : "bg-[#09090b] text-white hover:bg-[#27272a]"
@@ -258,6 +305,59 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
           * 50% advance to start, 50% before final handover. Domain renewals after year 1 are billed directly at registrar cost.
         </p>
       </div>
+
+      {/* Expanded Fullscreen Preview Reel Modal */}
+      {expandedPlan && (
+        <div
+          data-lenis-prevent
+          onClick={() => setExpandedPlan(null)}
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${expandedPlan.name} video preview`}
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md overscroll-none sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl border border-white/15 bg-[#09090b] text-white shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
+                {expandedPlan.index} // {expandedPlan.name} — {expandedPlan.price}
+              </div>
+              <button
+                type="button"
+                onClick={() => setExpandedPlan(null)}
+                aria-label="Close video preview"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-black"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-3 sm:p-5">
+              <PlanVideoPreview variant={expandedPlan.id} featured expanded />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 px-5 py-4">
+              <p className="text-xs sm:text-sm text-white/75">{expandedPlan.description}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  const p = expandedPlan;
+                  setExpandedPlan(null);
+                  onSelectPlan(p.serviceValue, p.budgetValue);
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#c8ff00] px-6 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#09090b] transition hover:bg-white"
+              >
+                <span>{expandedPlan.cta}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
