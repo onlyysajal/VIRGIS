@@ -11,11 +11,14 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
 
   useEffect(() => {
     const checkTone = () => {
-      const darkZone = document.getElementById("work");
-      if (!darkZone) return;
-      const rect = darkZone.getBoundingClientRect();
-      // Switch navbar ink to light when overlapping the dark showcase section
-      setDarkMode(rect.top <= 48 && rect.bottom >= 48);
+      const darkIds = ["work", "process"];
+      const isOverDark = darkIds.some((id) => {
+        const zone = document.getElementById(id);
+        if (!zone) return false;
+        const rect = zone.getBoundingClientRect();
+        return rect.top <= 48 && rect.bottom >= 48;
+      });
+      setDarkMode(isOverDark);
     };
     checkTone();
     window.addEventListener("scroll", checkTone, { passive: true });
@@ -49,15 +52,15 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
         </span>
       </a>
 
-      <nav className="flex items-center gap-5 sm:gap-8 text-[12px] font-medium tracking-[0.02em]">
+      <nav className="flex items-center gap-4 sm:gap-7 text-[12px] font-medium tracking-[0.02em]">
         <a href="#work" className={`transition-colors ${subtleClass}`}>
           Work
         </a>
-        <a href="#about" className={`transition-colors ${subtleClass}`}>
-          About
-        </a>
-        <a href="#services" className={`transition-colors ${subtleClass}`}>
+        <a href="#services" className={`hidden sm:inline transition-colors ${subtleClass}`}>
           Services
+        </a>
+        <a href="#pricing" className={`transition-colors ${subtleClass}`}>
+          Pricing
         </a>
         <button
           type="button"
@@ -68,7 +71,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
               : "border-[#0a0a0a]/20 bg-[#0a0a0a]/5 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-[#f0efec]"
           }`}
         >
-          Contact
+          Book Now
         </button>
       </nav>
     </header>

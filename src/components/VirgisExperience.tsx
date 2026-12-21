@@ -9,6 +9,8 @@ import HeroSection from "./HeroSection";
 import WorkTunnelSection from "./WorkTunnelSection";
 import ManifestoSection from "./ManifestoSection";
 import ServicesSection from "./ServicesSection";
+import PricingSection from "./PricingSection";
+import ProcessFaqSection from "./ProcessFaqSection";
 import LetsCookSection from "./LetsCookSection";
 import FooterSection from "./FooterSection";
 import ProjectModal from "./ProjectModal";
@@ -23,6 +25,7 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactService, setContactService] = useState<string | undefined>(undefined);
+  const [contactBudget, setContactBudget] = useState<string | undefined>(undefined);
   const [introDone, setIntroDone] = useState(false);
 
   // Smooth inertial scrolling on desktop only; mobile keeps native touch inertia
@@ -52,8 +55,9 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
     };
   }, []);
 
-  const handleOpenContact = useCallback((service?: string) => {
+  const handleOpenContact = useCallback((service?: string, budget?: string) => {
     setContactService(service);
+    setContactBudget(budget);
     setContactOpen(true);
   }, []);
 
@@ -73,6 +77,10 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
         services={services}
         onBookService={(serviceTitle) => handleOpenContact(serviceTitle)}
       />
+      <PricingSection
+        onSelectPlan={(serviceTitle, budgetRange) => handleOpenContact(serviceTitle, budgetRange)}
+      />
+      <ProcessFaqSection />
       <LetsCookSection onOpenContact={() => handleOpenContact()} />
       <FooterSection
         services={services}
@@ -85,13 +93,17 @@ export default function VirgisExperience({ projects, services }: VirgisExperienc
         onClose={() => setSelectedProject(null)}
         onStartSimilar={(proj) => {
           setSelectedProject(null);
-          handleOpenContact(proj.category.includes("3D") ? "Three.js & WebGL 3D" : "Web Design & UI/UX");
+          handleOpenContact(
+            proj.category.includes("3D") ? "Three.js & WebGL 3D" : "Web Design & UI/UX",
+            "$2.5k – $5k"
+          );
         }}
       />
 
       <ContactDrawer
         open={contactOpen}
         initialService={contactService}
+        initialBudget={contactBudget}
         onClose={() => setContactOpen(false)}
       />
     </main>

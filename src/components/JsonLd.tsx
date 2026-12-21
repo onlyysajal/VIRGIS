@@ -76,6 +76,45 @@ export default function JsonLd({ services }: JsonLdProps) {
     },
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How quickly can VIRGIS launch my website?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Launch Sites ship in about 7 days. Signature 3D Flagship builds typically take 2–3 weeks, and custom full-stack web apps run 4–6 weeks depending on scope.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do I own the full source code and domain?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes — 100%. Once complete, the GitHub repository, code, assets, and deployment belong completely to you with zero vendor lock-in.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Will a 3D Three.js website be slow on phones?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Every WebGL scene automatically pauses off-screen, adapts pixel ratios and geometry per device, and uses GPU-composited animations so scrolling stays fast everywhere.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you work with international clients?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. VIRGIS works remotely worldwide with async updates, clear milestones, and fast 24-hour responses.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -89,6 +128,10 @@ export default function JsonLd({ services }: JsonLdProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalService) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
     </>
   );
