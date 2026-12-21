@@ -80,11 +80,26 @@ export default function FooterSection({ services, onOpenContact }: FooterSection
             <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#0a0a0a]/45">
               Say hello
             </div>
-            <p className="text-[#0a0a0a]/80">hello@virgis.studio</p>
-            <p className="mt-2 font-mono text-[11px] text-[#0a0a0a]/55">
+            <div className="mb-4 flex items-center gap-3">
+              <img
+                src="/images/virgis-logo.jpg"
+                alt="VIRGIS — Web Design & Development"
+                className="h-14 w-14 rounded-lg object-cover shadow-sm ring-1 ring-black/15"
+              />
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#09090b]">
+                  VIRGIS Studio
+                </p>
+                <p className="text-[11px] text-[#09090b]/65">
+                  Design · Develop · Innovate
+                </p>
+              </div>
+            </div>
+            <p className="text-[#0a0a0a]/85">hello@virgis.studio</p>
+            <p className="mt-2 font-mono text-[11px] text-[#0a0a0a]/60">
               Next.js · Three.js · Node.js
             </p>
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]/45">
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]/50">
               © 2026 VIRGIS Studio. All rights reserved.
             </p>
           </div>

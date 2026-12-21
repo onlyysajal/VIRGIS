@@ -35,9 +35,18 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
     >
       <a
         href="#top"
-        className="font-mono text-xs font-medium uppercase tracking-[0.22em] transition-opacity hover:opacity-70"
+        className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] transition-opacity hover:opacity-75"
       >
-        VIRGIS<span className="align-super text-[8px]">®</span>
+        <img
+          src="/images/virgis-mark.png"
+          alt="VIRGIS Logo"
+          className={`h-7 w-7 rounded-md object-cover shadow-sm ring-1 ${
+            darkMode ? "ring-white/20" : "ring-black/15"
+          }`}
+        />
+        <span>
+          VIRGIS<span className="align-super text-[8px]">®</span>
+        </span>
       </a>
 
       <nav className="flex items-center gap-5 sm:gap-8 text-[12px] font-medium tracking-[0.02em]">

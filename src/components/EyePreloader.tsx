@@ -70,9 +70,13 @@ export default function EyePreloader({ onComplete }: EyePreloaderProps) {
         ))}
       </div>
 
-      <div className="mt-16 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-[#f0efec]/40">
-        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#f0efec]/55" />
-        VIRGIS STUDIO
+      <div className="mt-16 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-[#f0efec]/55">
+        <img
+          src="/images/virgis-mark.png"
+          alt="VIRGIS"
+          className="h-5 w-5 rounded-[4px] object-cover ring-1 ring-white/15"
+        />
+        <span>VIRGIS STUDIO</span>
       </div>
     </div>
   );

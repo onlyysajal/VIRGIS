@@ -26,6 +26,25 @@ export const metadata: Metadata = {
   title: "VIRGIS — Web Design, Three.js & Full-Stack Studio",
   description:
     "Avant-garde web designing company crafting interactive 3D WebGL experiences, Next.js applications, and scalable Node.js platforms.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/images/virgis-mark.png", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    title: "VIRGIS — Web Design, Three.js & Full-Stack Studio",
+    description:
+      "Web design & development studio crafting interactive 3D WebGL experiences, Next.js apps, and scalable Node.js platforms.",
+    images: [{ url: "/images/virgis-logo.jpg", width: 1254, height: 1254, alt: "VIRGIS Logo" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "VIRGIS — Web Design & Development Studio",
+    images: ["/images/virgis-logo.jpg"],
+  },
 };
 
 export default function RootLayout({
