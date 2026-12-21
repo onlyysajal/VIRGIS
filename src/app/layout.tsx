@@ -102,9 +102,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ["/images/virgis-logo.jpg"],
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "v5LJIGs1eTA-6iXKP2JvSfYfK7CVVzSV626wPVGVSl0",
+  },
 };
 
 export default async function RootLayout({

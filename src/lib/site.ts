@@ -16,7 +16,7 @@ function resolveSiteUrl(): string {
   if (vercelUrl) {
     return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   }
-  return "https://virgis.vercel.app";
+  return "https://virzis.vercel.app";
 }
 
 export const SITE_URL = resolveSiteUrl();
