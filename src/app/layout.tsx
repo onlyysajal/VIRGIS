@@ -49,7 +49,6 @@ export const metadata: Metadata = {
   applicationName: SITE_COMPANY_NAME,
   keywords: [
     "VIRGIS",
-    "VIRGIS PVT LTD",
     "Sajal Srivastava",
     "VIRGIS Studio",
     "VIRGIS web design",

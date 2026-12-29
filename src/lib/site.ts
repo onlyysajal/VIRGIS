@@ -1,10 +1,10 @@
 export const SITE_NAME = "VIRGIS";
-export const SITE_COMPANY_NAME = "VIRGIS PVT LTD";
+export const SITE_COMPANY_NAME = "VIRGIS";
 export const SITE_CEO = "Sajal Srivastava";
 export const SITE_CEO_TITLE = "CEO & Founder";
-export const SITE_TITLE = "VIRGIS PVT LTD — Web Design, 3D & Full-Stack Development";
+export const SITE_TITLE = "VIRGIS — Web Design, 3D & Full-Stack Development";
 export const SITE_DESCRIPTION =
-  "VIRGIS PVT LTD, led by CEO Sajal Srivastava, designs and builds fast, secure websites, interactive 3D experiences, and full-stack web apps that help businesses get more clients.";
+  "VIRGIS, led by CEO Sajal Srivastava, designs and builds fast, secure websites, interactive 3D experiences, and full-stack web apps that help businesses get more clients.";
 
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();

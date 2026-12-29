@@ -73,10 +73,10 @@ export default function EyePreloader({ onComplete }: EyePreloaderProps) {
       <div className="mt-16 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-[#f0efec]/55">
         <img
           src="/images/virgis-mark.png"
-          alt="VIRGIS PVT LTD"
+          alt="VIRGIS"
           className="h-5 w-5 rounded-[4px] object-cover ring-1 ring-white/15"
         />
-        <span>VIRGIS PVT LTD</span>
+        <span>VIRGIS</span>
       </div>
     </div>
   );

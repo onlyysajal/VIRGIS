@@ -95,7 +95,7 @@ export default function HeroSection() {
             ref={statusLeftRef}
             className="hidden sm:block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/72"
           >
-            VIRGIS PVT LTD · Web Design &amp; Development
+            VIRGIS · Web Design &amp; Development
           </div>
           <div
             ref={statusRightRef}

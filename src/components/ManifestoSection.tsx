@@ -44,7 +44,7 @@ export default function ManifestoSection() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#09090b]/16 pb-4 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#09090b]/72">
-          <span>VIRGIS PVT LTD // WHAT WE DO</span>
+          <span>VIRGIS // WHAT WE DO</span>
           <span>DESIGN × ENGINEERING × SECURITY</span>
         </div>
 
@@ -78,7 +78,7 @@ export default function ManifestoSection() {
 
         {/* Plain-English Client Summary */}
         <p className="mt-8 max-w-3xl text-base sm:text-lg leading-relaxed text-[#09090b]/80">
-          In simple words: <strong className="text-[#09090b]">VIRGIS PVT LTD</strong> handles your
+          In simple words: <strong className="text-[#09090b]">VIRGIS</strong> handles your
           entire website from start to finish — design, mobile layout, 3D animations, domain setup,
           Google SEO, security hardening, and instant booking alerts — so you can focus on running
           your business.
@@ -125,12 +125,12 @@ export default function ManifestoSection() {
           <div className="flex items-center gap-5 sm:col-span-7">
             <img
               src="/images/virgis-mark.png"
-              alt="VIRGIS PVT LTD emblem"
+              alt="VIRGIS emblem"
               className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-white/20 sm:h-20 sm:w-20"
             />
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#c8ff00]">
-                Leadership · VIRGIS PVT LTD
+                Leadership · VIRGIS
               </p>
               <h3 className="mt-1 font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">
                 Sajal Srivastava

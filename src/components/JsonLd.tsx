@@ -135,7 +135,7 @@ export default function JsonLd({ services }: JsonLdProps) {
       },
       {
         "@type": "Question",
-        name: "How does VIRGIS PVT LTD secure client websites?",
+        name: "How does VIRGIS secure client websites?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "Every build includes HTTPS/SSL encryption, Content Security Policy (CSP), HSTS, XSS/CSRF protections, rate-limited forms, anti-bot filtering, and clean sanitized APIs.",

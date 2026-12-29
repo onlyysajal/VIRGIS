@@ -28,11 +28,11 @@ const PROCESS_STEPS = [
 
 export const FAQ_ITEMS = [
   {
-    q: "Who runs VIRGIS PVT LTD?",
-    a: "VIRGIS PVT LTD is led by CEO & Founder Sajal Srivastava. You work directly with leadership from kickoff to launch — zero middlemen or slow ticket queues.",
+    q: "Who runs VIRGIS?",
+    a: "VIRGIS is led by CEO & Founder Sajal Srivastava. You work directly with leadership from kickoff to launch — zero middlemen or slow ticket queues.",
   },
   {
-    q: "How quickly can VIRGIS PVT LTD launch my website?",
+    q: "How quickly can VIRGIS launch my website?",
     a: "Launch Sites (₹4,999) ship in 5–7 days. Signature 3D Flagship builds (₹14,999) take 10–14 days, and custom full-stack web apps (₹29,999+) run 3–5 weeks depending on scope.",
   },
   {

@@ -197,7 +197,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/65">
-            Want a flagship build like this from VIRGIS PVT LTD?
+            Want a flagship build like this from VIRGIS?
           </p>
           <Link
             href="/#contact"

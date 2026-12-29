@@ -103,7 +103,7 @@ export default function FooterSection({
               />
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#09090b]">
-                  VIRGIS PVT LTD
+                  VIRGIS
                 </p>
                 <p className="text-[11px] text-[#09090b]/70">
                   CEO: Sajal Srivastava
@@ -126,7 +126,7 @@ export default function FooterSection({
               </a>
             </div>
             <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]/50">
-              © 2026 VIRGIS PVT LTD. All rights reserved.
+              © 2026 VIRGIS. All rights reserved.
             </p>
           </div>
         </div>

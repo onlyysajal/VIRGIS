@@ -125,7 +125,7 @@ export default function ContactDrawer({
         <div className="flex items-start justify-between border-b border-[#09090b]/14 pb-5">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#09090b]/60">
-              VIRGIS PVT LTD // 24h Response
+              VIRGIS // 24h Response
             </p>
             <h2 className="mt-1 font-display text-4xl font-black uppercase leading-none tracking-tight">
               LET&apos;S BUILD
