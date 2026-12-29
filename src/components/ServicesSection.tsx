@@ -88,6 +88,8 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
   const titleRef = useRef<HTMLHeadingElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const lastScrollAtRef = useRef(0);
+  const tapStartRef = useRef<{ x: number; y: number; scrollY: number } | null>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -117,6 +119,8 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
     };
 
     const onScroll = () => {
+      lastScrollAtRef.current = performance.now();
+      tapStartRef.current = null;
       if (!ticking) {
         ticking = true;
         rafId = requestAnimationFrame(update);
@@ -199,8 +203,30 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
 
               <button
                 type="button"
-                onClick={() => onBookService(service.title)}
-                className="mt-5 flex w-full cursor-pointer items-center justify-between border-t border-[#09090b]/14 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#09090b]"
+                onPointerDown={(e) => {
+                  tapStartRef.current = { x: e.clientX, y: e.clientY, scrollY: window.scrollY };
+                }}
+                onPointerCancel={() => {
+                  tapStartRef.current = null;
+                }}
+                onClick={(e) => {
+                  const start = tapStartRef.current;
+                  tapStartRef.current = null;
+                  if (performance.now() - lastScrollAtRef.current < 180) {
+                    e.preventDefault();
+                    return;
+                  }
+                  if (start) {
+                    const dx = e.clientX - start.x;
+                    const dy = e.clientY - start.y;
+                    if (dx * dx + dy * dy > 100 || Math.abs(window.scrollY - start.scrollY) > 4) {
+                      e.preventDefault();
+                      return;
+                    }
+                  }
+                  onBookService(service.title);
+                }}
+                className="mt-5 flex w-full cursor-pointer select-none touch-manipulation items-center justify-between border-t border-[#09090b]/14 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#09090b]"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

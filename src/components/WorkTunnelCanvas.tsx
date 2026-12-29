@@ -182,7 +182,45 @@ export default function WorkTunnelCanvas({
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     };
 
-    const handleClick = (e: PointerEvent) => {
+    // Tap-intent guard: NEVER trigger project modal when the user touches to scroll on Android/iOS!
+    let tapStart: { x: number; y: number; time: number; scrollY: number; pointerId: number } | null = null;
+    let lastScrollAt = 0;
+
+    const onWindowScroll = () => {
+      lastScrollAt = performance.now();
+      tapStart = null;
+    };
+    window.addEventListener("scroll", onWindowScroll, { passive: true });
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      tapStart = {
+        x: e.clientX,
+        y: e.clientY,
+        time: performance.now(),
+        scrollY: window.scrollY,
+        pointerId: e.pointerId,
+      };
+    };
+
+    const handlePointerCancel = () => {
+      tapStart = null;
+    };
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (!tapStart || tapStart.pointerId !== e.pointerId) return;
+      const dx = e.clientX - tapStart.x;
+      const dy = e.clientY - tapStart.y;
+      const elapsed = performance.now() - tapStart.time;
+      const scrollDelta = Math.abs(window.scrollY - tapStart.scrollY);
+      const recentlyScrolled = performance.now() - lastScrollAt < 180;
+      tapStart = null;
+
+      // Only open project on a deliberate stationary tap (not a scroll/swipe/fling stop)
+      if (dx * dx + dy * dy > 100 || elapsed > 380 || scrollDelta > 4 || recentlyScrolled) {
+        return;
+      }
+
       updatePointer(e);
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(meshes);
@@ -195,11 +233,14 @@ export default function WorkTunnelCanvas({
     const handleLeave = () => {
       pointer.set(-10, -10);
       hoveredIndex = -1;
+      tapStart = null;
       renderer.domElement.style.cursor = "grab";
     };
 
-    renderer.domElement.addEventListener("pointermove", updatePointer);
-    renderer.domElement.addEventListener("pointerdown", handleClick);
+    renderer.domElement.style.touchAction = "pan-y";
+    renderer.domElement.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    renderer.domElement.addEventListener("pointerup", handlePointerUp, { passive: true });
+    renderer.domElement.addEventListener("pointercancel", handlePointerCancel, { passive: true });
     renderer.domElement.addEventListener("pointerleave", handleLeave);
 
     const handleResize = () => {
@@ -225,10 +266,18 @@ export default function WorkTunnelCanvas({
     observer.observe(container);
 
     const onPointerMove = (e: PointerEvent) => {
-      updatePointer(e);
-      pointerDirty = true;
+      if (tapStart && e.pointerId === tapStart.pointerId) {
+        const dx = e.clientX - tapStart.x;
+        const dy = e.clientY - tapStart.y;
+        if (dx * dx + dy * dy > 100) {
+          tapStart = null;
+        }
+      }
+      if (e.pointerType !== "touch") {
+        updatePointer(e);
+        pointerDirty = true;
+      }
     };
-    renderer.domElement.removeEventListener("pointermove", updatePointer);
     renderer.domElement.addEventListener("pointermove", onPointerMove, { passive: true });
 
     const clock = new THREE.Clock();
@@ -290,8 +339,11 @@ export default function WorkTunnelCanvas({
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();
+      window.removeEventListener("scroll", onWindowScroll);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
-      renderer.domElement.removeEventListener("pointerdown", handleClick);
+      renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
+      renderer.domElement.removeEventListener("pointerup", handlePointerUp);
+      renderer.domElement.removeEventListener("pointercancel", handlePointerCancel);
       renderer.domElement.removeEventListener("pointerleave", handleLeave);
       window.removeEventListener("resize", handleResize);
       geometry.dispose();
