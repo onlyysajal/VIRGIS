@@ -122,7 +122,7 @@ export default function JsonLd({ services }: JsonLdProps) {
         name: `Is a custom domain included in ${SITE_COMPANY_NAME} packages?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Both the 3D Flagship (₹14,999) and Full-Stack App (₹29,999+) packages include a free 1st-year .in or .com domain (up to ₹1,000) plus free SSL and hosting setup.",
+          text: "No. All plans are priced + Domain — custom domain purchase and renewals are billed separately at actual registrar cost (.in / .com ~₹600–₹1,000/yr). Free SSL, DNS setup, and hosting setup are included.",
         },
       },
       {

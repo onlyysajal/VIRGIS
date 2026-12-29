@@ -238,7 +238,7 @@ function drawFlagshipReel(ctx: CanvasRenderingContext2D, w: number, h: number, p
   // Editorial bottom HUD
   ctx.fillStyle = "#c8ff00";
   ctx.font = `700 ${Math.round(w * 0.02)}px 'IBM Plex Mono', monospace`;
-  ctx.fillText("60 FPS WEBGL • FREE 1ST-YR DOMAIN", w * 0.06, h * 0.87);
+  ctx.fillText("60 FPS WEBGL • + DOMAIN SEPARATE", w * 0.06, h * 0.87);
 
   ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.textAlign = "right";

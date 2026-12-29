@@ -31,8 +31,8 @@ const PLANS: PlanDef[] = [
     index: "01",
     name: "Launch Site",
     price: "₹4,999",
-    cadence: "one-time · 5–7 days",
-    domainNote: "Free SSL & hosting setup · .in / .com domain add-on at actual cost (~₹600–₹999/yr)",
+    cadence: "+ domain · 5–7 days",
+    domainNote: "Domain charges apply separately at actual registrar cost (.in / .com ~₹600–₹1,000/yr) · Free SSL & hosting setup",
     description:
       "Affordable, high-converting starter website for local businesses, creators, and new brands ready to go online fast.",
     featured: false,
@@ -59,8 +59,8 @@ const PLANS: PlanDef[] = [
     name: "3D Flagship",
     badge: "Most Popular",
     price: "₹14,999",
-    cadence: "one-time · 10–14 days",
-    domainNote: "Includes 1st-year .in / .com domain FREE (up to ₹1,000) + SSL & hosting setup",
+    cadence: "+ domain · 10–14 days",
+    domainNote: "Domain charges apply separately at actual registrar cost (.in / .com ~₹600–₹1,000/yr) · Free SSL & hosting setup",
     description:
       "Our signature VIRGIS experience — interactive Three.js 3D scenes, smooth scroll storytelling, and full SEO to outshine competitors.",
     featured: true,
@@ -74,7 +74,7 @@ const PLANS: PlanDef[] = [
     ],
     features: [
       "Everything in Launch Site",
-      "FREE 1st-year custom domain (.in / .com)",
+      "Custom domain connection & DNS setup",
       "Custom Three.js / WebGL 3D hero & shaders",
       "Case-study pages & Schema.org rich SEO",
       "Device-optimized 60 FPS performance",
@@ -86,9 +86,9 @@ const PLANS: PlanDef[] = [
     id: "fullstack",
     index: "03",
     name: "Full-Stack App",
-    price: "₹29,999+",
-    cadence: "custom · 3–5 weeks",
-    domainNote: "Includes 1st-year .com / .in domain FREE + cloud deployment & API setup",
+    price: "₹29,999",
+    cadence: "+ domain · 3–5 weeks",
+    domainNote: "Domain charges apply separately at actual registrar cost (.com / .in ~₹600–₹1,000/yr) · Free SSL & cloud setup",
     description:
       "Complete Next.js + Node.js web apps with databases, logins, admin dashboards, payments, and scalable cloud APIs.",
     featured: false,
@@ -102,7 +102,7 @@ const PLANS: PlanDef[] = [
     ],
     features: [
       "Everything in 3D Flagship",
-      "FREE 1st-year custom domain (.com / .in)",
+      "Custom domain, SSL & cloud API setup",
       "Node.js REST API, auth & database schema",
       "Admin dashboard & payment integration (Razorpay / Stripe)",
       "30 days post-launch engineering support",
@@ -193,18 +193,25 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   />
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
+                <div className="mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   <span className="font-display text-5xl font-black tracking-tight">
                     {plan.price}
                   </span>
                   <span
-                    className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
-                      plan.featured ? "text-white/65" : "text-[#09090b]/60"
+                    className={`font-display text-2xl font-bold uppercase tracking-tight ${
+                      plan.featured ? "text-[#c8ff00]" : "text-[#09090b]"
                     }`}
                   >
-                    {plan.cadence}
+                    + Domain
                   </span>
                 </div>
+                <p
+                  className={`mt-1 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                    plan.featured ? "text-white/65" : "text-[#09090b]/60"
+                  }`}
+                >
+                  {plan.cadence}
+                </p>
 
                 <p
                   className={`mt-2 font-mono text-[10px] leading-snug ${
@@ -302,7 +309,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
         </div>
 
         <p className="mt-4 text-center font-mono text-[10px] tracking-[0.08em] text-[#09090b]/55">
-          * 50% advance to start, 50% before final handover. Domain renewals after year 1 are billed directly at registrar cost.
+          * 50% advance to start, 50% before final handover. Custom domain purchase &amp; renewals are billed separately at actual registrar cost.
         </p>
       </div>
 

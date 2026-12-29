@@ -41,7 +41,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is a custom domain (.in / .com) included?",
-    a: "Yes — both the 3D Flagship (₹14,999) and Full-Stack App (₹29,999+) packages include a FREE 1st-year .in or .com domain (up to ₹1,000) plus free SSL & hosting setup. On the Launch Site (₹4,999), you can connect an existing domain for free or add a new one at actual registrar cost (~₹600–₹999/yr).",
+    a: "No — domain charges are billed separately at actual registrar cost (.in / .com typically ~₹600–₹1,000/yr), or you can connect a domain you already own. Free SSL, DNS connection, and hosting setup are included with every plan.",
   },
   {
     q: "Do I own the full source code and domain?",

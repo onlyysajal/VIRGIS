@@ -69,9 +69,9 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               Upon full payment, 100% of the custom source code, assets, and purchased domain
-              belong to the client. First-year domain inclusions (where listed) cover standard
-              <code>.in</code> / <code>.com</code> domains up to ₹1,000; subsequent renewals are
-              billed at registrar cost.
+              belong to the client. All packages are priced <strong>+ Domain</strong> — custom{" "}
+              <code>.in</code> / <code>.com</code> domain registration and annual renewals are
+              billed separately at actual registrar cost (or you may connect an existing domain).
             </p>
           </section>
 
