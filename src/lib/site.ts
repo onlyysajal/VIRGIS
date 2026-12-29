@@ -23,6 +23,6 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE_URL = resolveSiteUrl();
-export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@virgis.studio";
+export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "onlyy.sajal@gmail.com";
 export const SITE_BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "";
 export const SITE_WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || "";

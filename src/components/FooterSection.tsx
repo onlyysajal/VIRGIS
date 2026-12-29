@@ -113,7 +113,12 @@ export default function FooterSection({
                 </p>
               </div>
             </div>
-            <p className="text-[#0a0a0a]/85">hello@virgis.studio</p>
+            <a
+              href="mailto:onlyy.sajal@gmail.com"
+              className="text-[#0a0a0a]/85 underline-offset-4 transition-colors hover:text-[#09090b] hover:underline"
+            >
+              onlyy.sajal@gmail.com
+            </a>
             <p className="mt-2 font-mono text-[11px] text-[#0a0a0a]/60">
               Next.js · Three.js · Node.js
             </p>

@@ -131,10 +131,10 @@ export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps)
                   EMAIL
                 </div>
                 <a
-                  href="mailto:hello@virgis.studio"
+                  href="mailto:onlyy.sajal@gmail.com"
                   className="text-lg sm:text-xl font-medium text-[#ffffff] transition hover:text-[#c8ff00]"
                 >
-                  hello@virgis.studio
+                  onlyy.sajal@gmail.com
                 </a>
               </div>
               <div>
@@ -164,7 +164,7 @@ export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps)
               <a href="#services" className="hover:text-white">
                 Services
               </a>
-              <a href="mailto:hello@virgis.studio" className="hover:text-white">
+              <a href="mailto:onlyy.sajal@gmail.com" className="hover:text-white">
                 Email
               </a>
             </div>
