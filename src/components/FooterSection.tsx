@@ -103,9 +103,12 @@ export default function FooterSection({
               />
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#09090b]">
-                  VIRGIS Studio
+                  VIRGIS PVT LTD
                 </p>
-                <p className="text-[11px] text-[#09090b]/65">
+                <p className="text-[11px] text-[#09090b]/70">
+                  CEO: Sajal Srivastava
+                </p>
+                <p className="text-[10px] text-[#09090b]/55">
                   Design · Develop · Innovate
                 </p>
               </div>
@@ -114,8 +117,16 @@ export default function FooterSection({
             <p className="mt-2 font-mono text-[11px] text-[#0a0a0a]/60">
               Next.js · Three.js · Node.js
             </p>
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]/50">
-              © 2026 VIRGIS Studio. All rights reserved.
+            <div className="mt-4 flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0a0a0a]/60">
+              <a href="/privacy" className="underline-offset-4 hover:text-[#0a0a0a] hover:underline">
+                Privacy Policy
+              </a>
+              <a href="/terms" className="underline-offset-4 hover:text-[#0a0a0a] hover:underline">
+                Terms
+              </a>
+            </div>
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a]/50">
+              © 2026 VIRGIS PVT LTD. All rights reserved.
             </p>
           </div>
         </div>

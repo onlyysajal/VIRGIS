@@ -95,13 +95,13 @@ export default function HeroSection() {
             ref={statusLeftRef}
             className="hidden sm:block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/72"
           >
-            Digital Design &amp; WebGL Studio
+            VIRGIS PVT LTD · Web Design &amp; Development
           </div>
           <div
             ref={statusRightRef}
             className="hidden sm:block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#09090b]/72"
           >
-            Est. 2026 — Worldwide
+            CEO: Sajal Srivastava · Worldwide
           </div>
         </div>
 
@@ -127,13 +127,13 @@ export default function HeroSection() {
 
             <div
               ref={captionRightRef}
-              className="hidden lg:flex absolute right-10 top-6 max-w-[195px] flex-col gap-2 text-right"
+              className="hidden lg:flex absolute right-10 top-6 max-w-[215px] flex-col gap-2 text-right"
             >
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#09090b]/75">
                 Next.js · Three.js · Node.js
               </p>
               <p className="text-[12.5px] leading-relaxed text-[#09090b]/82">
-                We craft memorable websites that refuse to look like templates.
+                We build fast, secure websites &amp; web apps that turn visitors into paying clients.
               </p>
             </div>
           </div>

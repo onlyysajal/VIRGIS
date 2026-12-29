@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Loader2, Mail, Send, X } from "lucide-react";
+import { CheckCircle2, Loader2, Lock, Mail, Send, X } from "lucide-react";
 
 interface ContactDrawerProps {
   open: boolean;
@@ -33,6 +33,7 @@ export default function ContactDrawer({
   const [service, setService] = useState(initialService || SERVICE_OPTIONS[1]);
   const [budget, setBudget] = useState(initialBudget || BUDGET_OPTIONS[1]);
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // invisible honeypot anti-bot field
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<{
@@ -77,7 +78,7 @@ export default function ContactDrawer({
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, service, budget, message }),
+        body: JSON.stringify({ name, email, company, service, budget, message, website }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -124,7 +125,7 @@ export default function ContactDrawer({
         <div className="flex items-start justify-between border-b border-[#09090b]/14 pb-5">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#09090b]/60">
-              VIRGIS // 24h Response
+              VIRGIS PVT LTD // 24h Response
             </p>
             <h2 className="mt-1 font-display text-4xl font-black uppercase leading-none tracking-tight">
               LET&apos;S BUILD
@@ -174,6 +175,17 @@ export default function ContactDrawer({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 flex flex-1 flex-col gap-3.5">
+            {/* Hidden anti-bot honeypot field */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#09090b]/65">
@@ -291,6 +303,10 @@ export default function ContactDrawer({
                 </>
               )}
             </button>
+            <p className="flex items-center justify-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#09090b]/55">
+              <Lock className="h-3 w-3 text-emerald-600" />
+              Encrypted &amp; rate-limited · Zero spam
+            </p>
           </form>
         )}
       </div>

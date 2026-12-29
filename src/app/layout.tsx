@@ -2,7 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Oswald, IBM_Plex_Mono } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import { getServices } from "@/lib/store";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import {
+  SITE_CEO,
+  SITE_COMPANY_NAME,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -36,27 +43,31 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: `%s | ${SITE_NAME}`,
+    template: `%s | ${SITE_COMPANY_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
+  applicationName: SITE_COMPANY_NAME,
   keywords: [
     "VIRGIS",
+    "VIRGIS PVT LTD",
+    "Sajal Srivastava",
     "VIRGIS Studio",
     "VIRGIS web design",
-    "web design company",
-    "web development studio",
+    "web design company India",
+    "web development company",
     "Three.js studio",
     "WebGL 3D websites",
     "Next.js agency",
     "Node.js development",
     "UI UX design agency",
-    "interactive portfolio website",
-    "creative engineering studio",
+    "business website design",
   ],
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
+  authors: [
+    { name: SITE_CEO, url: SITE_URL },
+    { name: SITE_COMPANY_NAME, url: SITE_URL },
+  ],
+  creator: `${SITE_CEO} — ${SITE_COMPANY_NAME}`,
+  publisher: SITE_COMPANY_NAME,
   category: "technology",
   alternates: {
     canonical: "/",
@@ -92,7 +103,7 @@ export const metadata: Metadata = {
         url: "/images/virgis-logo.jpg",
         width: 1254,
         height: 1254,
-        alt: "VIRGIS — Web Design & Development Studio Logo",
+        alt: `${SITE_COMPANY_NAME} — Web Design & Development Logo`,
       },
     ],
   },

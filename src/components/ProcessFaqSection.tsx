@@ -28,8 +28,16 @@ const PROCESS_STEPS = [
 
 export const FAQ_ITEMS = [
   {
-    q: "How quickly can VIRGIS launch my website?",
-    a: "Launch Sites ship in 5–7 days. Signature 3D Flagship builds take 10–14 days, and custom full-stack web apps run 3–5 weeks depending on scope.",
+    q: "Who runs VIRGIS PVT LTD?",
+    a: "VIRGIS PVT LTD is led by CEO & Founder Sajal Srivastava. You work directly with leadership from kickoff to launch — zero middlemen or slow ticket queues.",
+  },
+  {
+    q: "How quickly can VIRGIS PVT LTD launch my website?",
+    a: "Launch Sites (₹4,999) ship in 5–7 days. Signature 3D Flagship builds (₹14,999) take 10–14 days, and custom full-stack web apps (₹29,999+) run 3–5 weeks depending on scope.",
+  },
+  {
+    q: "How do you keep my website & customer data secure?",
+    a: "Every build ships with HTTPS/SSL (HSTS), Content Security Policy (CSP), clickjacking protection, XSS/CSRF defenses, input sanitization, anti-bot honeypots, and rate-limited APIs. We are also NDA-ready and never resell client data.",
   },
   {
     q: "Is a custom domain (.in / .com) included?",
@@ -38,10 +46,6 @@ export const FAQ_ITEMS = [
   {
     q: "Do I own the full source code and domain?",
     a: "Yes — 100%. Once complete, the GitHub repository, code, assets, and domain belong completely to you with zero vendor lock-in.",
-  },
-  {
-    q: "Will a 3D Three.js website be slow on phones?",
-    a: "No. Every WebGL scene automatically pauses off-screen, adapts pixel ratios and geometry per device, and uses GPU-composited animations so scrolling stays fast everywhere.",
   },
   {
     q: "How do payments work?",

@@ -156,7 +156,7 @@ export default function LetsCookSection({ onOpenContact }: LetsCookSectionProps)
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-            <span>VIRGIS STUDIO</span>
+            <span>VIRGIS PVT LTD · CEO SAJAL SRIVASTAVA</span>
             <div className="flex items-center gap-6">
               <a href="#work" className="hover:text-white">
                 Work
